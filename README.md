@@ -146,7 +146,7 @@ Learn how C represents and manipulates data.
 ### Practice Projects
 
 - [ ] Unit converter.
-- [ ] Basic mathematical operations.
+- [x] Basic mathematical operations.
 - [ ] Number parity checker.
 - [ ] Bitwise calculator.
 - [x] Binary-to-decimal converter.

@@ -1,8 +1,6 @@
-#include <stdio.h>
-#include "../include/num_guess.h"
+#include "../include/unit_converter.h"
 
 int main() {
-  printf("hello from c programming language\n");
-  number_guessing_game();
+  unit_convert();
   return 0;
 }
