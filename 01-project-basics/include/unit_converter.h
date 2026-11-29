@@ -16,5 +16,6 @@ double mile_to_kilometer(double value);
 double meter_to_foot(double value);
 double foot_to_meter(double value);
 void unit_convert();
+void unit_convert_loop();
 
 #endif
