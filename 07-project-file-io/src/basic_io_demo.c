@@ -58,3 +58,17 @@ void basic_file_read(char *path) {
 
   fclose(fp);
 }
+
+void reading_lines(char *path) {
+  FILE *fp;
+  char s[1024];
+  int line_count = 0;
+
+  fp = fopen(path, "r");
+  while (fgets(s, sizeof s, fp) != NULL) {
+    printf("%d: %s", ++line_count, s);
+  }
+  printf("\n");
+
+  fclose(fp);
+}

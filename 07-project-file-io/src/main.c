@@ -8,6 +8,8 @@ void line() {
 int main() {
   reading_files();
   line();
-  basic_file_read("hello.txt");
+  basic_file_read("data/hello.txt");
+  line();
+  reading_lines("data/quote.txt");
   return 0;
 }

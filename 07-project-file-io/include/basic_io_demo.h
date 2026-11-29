@@ -7,9 +7,10 @@ typedef struct {
   char *content;
 } read_result;
 
-read_result read_files(char *path);
+read_result read_files_with_struct(char *path);
 void set_msg(read_result *r, char *new_msg);
 void reading_files();
 void basic_file_read(char *path);
+void reading_lines(char *path);
 
 #endif
