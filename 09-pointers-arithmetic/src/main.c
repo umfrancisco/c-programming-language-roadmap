@@ -1,5 +1,9 @@
 #include <stdio.h>
 
+void endl() {
+  printf("\n");
+}
+
 void adding_pointers() {
   int arr[5] = {14, 5, 18, 3, 10};
   int len = sizeof arr / sizeof arr[0];
@@ -11,10 +15,24 @@ void adding_pointers() {
   for (int i = 0; i < len; i++) {
     printf("%d ", *(p + i)); // same as p[i]
   }
-  printf("\n");
+  endl();
+}
+
+void changing_pointers() {
+  int arr[] = {11, 22, 33, 44, 55, 999};
+  int *p = &arr[0];
+
+  printf("# changing pointers\n");
+  while (*p != 999) {
+    printf("%d, ", *p);
+    p++;
+  }
+  printf("%d", *p);
+  endl();
 }
 
 int main() {
   adding_pointers();
+  changing_pointers();
   return 0;
 }
