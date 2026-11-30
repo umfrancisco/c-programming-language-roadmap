@@ -87,6 +87,6 @@ char* read_and_copy(char *path) {
   }
   fclose(fp);
 
-  char *start = &str[0];
+  char *start = &str[0]; // to return arrays, always return the pointer to the first element
   return start;
 }
