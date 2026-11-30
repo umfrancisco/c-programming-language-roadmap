@@ -16,5 +16,7 @@ int main() {
   printf("# result\n%s\n", res);
   line();
   read_formatted_input("data/whales.txt");
+  line();
+  write_files("data/output.txt");
   return 0;
 }

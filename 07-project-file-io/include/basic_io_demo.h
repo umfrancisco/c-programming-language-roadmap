@@ -20,5 +20,6 @@ void basic_file_read(char *path);
 void reading_lines(char *path);
 char* read_and_copy(char *path);
 void read_formatted_input(char *path);
+void write_files(char *path);
 
 #endif

@@ -105,3 +105,18 @@ void read_formatted_input(char *path) {
 
   fclose(fp);
 }
+
+void write_files(char *path) {
+  FILE *fp;
+  int x = 32;
+  
+  fp = fopen(path, "w");
+  // fp = stdout; // console output instead of a new file
+
+  fputc('B', fp);
+  fputc('\n', fp);
+  fprintf(fp, "x = %d\n", x);
+  fputs("hello world\n", fp);
+
+  fclose(fp);
+}
