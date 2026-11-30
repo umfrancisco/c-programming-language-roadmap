@@ -12,5 +12,6 @@ void set_msg(read_result *r, char *new_msg);
 void reading_files();
 void basic_file_read(char *path);
 void reading_lines(char *path);
+char* read_and_copy(char *path);
 
 #endif

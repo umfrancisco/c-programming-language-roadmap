@@ -11,5 +11,8 @@ int main() {
   basic_file_read("data/hello.txt");
   line();
   reading_lines("data/quote.txt");
+  line();
+  char *res = read_and_copy("data/quote.txt");
+  printf("res=%s\n", res);
   return 0;
 }

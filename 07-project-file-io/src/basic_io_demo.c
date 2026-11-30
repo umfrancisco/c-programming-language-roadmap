@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include "../include/basic_io_demo.h"
 
-#define MAX 100
+#define MAX 1024
 
 read_result read_files_with_struct(char *path) {
   read_result result;
@@ -61,7 +61,7 @@ void basic_file_read(char *path) {
 
 void reading_lines(char *path) {
   FILE *fp;
-  char s[1024];
+  char s[MAX];
   int line_count = 0;
 
   fp = fopen(path, "r");
@@ -71,4 +71,22 @@ void reading_lines(char *path) {
   printf("\n");
 
   fclose(fp);
+}
+
+char* read_and_copy(char *path) {
+  FILE *fp;
+  int c;
+  char str[MAX];
+  int count = 0;
+
+  fp = fopen(path, "r");
+  while ((c = fgetc(fp)) != EOF) {
+    // printf("%c", c);
+    str[count] = c;
+    count++;
+  }
+  fclose(fp);
+
+  char *start = &str[0];
+  return start;
 }
