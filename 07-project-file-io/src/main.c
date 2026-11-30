@@ -19,5 +19,7 @@ int main() {
   line();
   write_files("data/output.txt");
   write_binary_files();
+  line();
+  read_binary_files();
   return 0;
 }

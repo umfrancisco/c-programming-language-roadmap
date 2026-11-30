@@ -133,3 +133,17 @@ void write_binary_files() {
   
   fclose(fp);
 }
+
+void read_binary_files() {
+  FILE *fp;
+  unsigned char c;
+
+  fp = fopen("data/output.bin", "rb");
+
+  while (fread(&c, sizeof(char), 1, fp) > 0) {
+    printf("%d ", c);
+  }
+  printf("\n");
+
+  fclose(fp);
+}
