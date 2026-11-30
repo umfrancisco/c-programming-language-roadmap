@@ -14,5 +14,7 @@ int main() {
   line();
   char *res = read_and_copy("data/quote.txt");
   printf("res=%s\n", res);
+  line();
+  read_formatted_input("data/whales.txt");
   return 0;
 }

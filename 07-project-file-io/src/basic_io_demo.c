@@ -90,3 +90,24 @@ char* read_and_copy(char *path) {
   char *start = &str[0]; // to return arrays, always return the pointer to the first element
   return start;
 }
+
+struct whale {
+  char name[512];
+  float length;
+  int mass;
+};
+
+void read_formatted_input(char *path) {
+  FILE *fp;
+  struct whale w;
+  char *name_pointer = &w.name[0]; // not necessary, but useful to understand the concept
+  float *len_pointer = &w.length;
+  int *mass_pointer = &w.mass;
+
+  fp = fopen(path, "r");
+  while (fscanf(fp, "%s %f %d", name_pointer, len_pointer, mass_pointer) != EOF) {
+    printf("%s whale, %d tonnes, %.1f meters\n", w.name, w.mass, w.length);
+  }
+
+  fclose(fp);
+}
