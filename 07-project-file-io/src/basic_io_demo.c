@@ -107,6 +107,7 @@ void read_formatted_input(char *path) {
 }
 
 void write_files(char *path) {
+  printf("# write files\n");
   FILE *fp;
   int x = 32;
   
@@ -118,5 +119,17 @@ void write_files(char *path) {
   fprintf(fp, "x = %d\n", x);
   fputs("hello world\n", fp);
 
+  fclose(fp);
+}
+
+void write_binary_files() {
+  printf("# write binary files\n");
+  FILE *fp;
+  unsigned char bytes[6] = {5, 37, 0, 88, 255, 12};
+
+  fp = fopen("data/output.bin", "wb");
+
+  fwrite(bytes, sizeof(char), 6, fp);
+  
   fclose(fp);
 }

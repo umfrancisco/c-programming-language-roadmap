@@ -18,5 +18,6 @@ int main() {
   read_formatted_input("data/whales.txt");
   line();
   write_files("data/output.txt");
+  write_binary_files();
   return 0;
 }
