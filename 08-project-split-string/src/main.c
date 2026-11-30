@@ -2,8 +2,8 @@
 #include "../include/split_str.h"
 
 int main() {
-  printf("hello world\n");
-  int size = str_len("hello world");
-  printf("size=%d\n", size);
+  printf("# creating split string function\n");
+  split("hello,world,c", ',');
+  split("aaa,aa,aaaa,a", ',');
   return 0;
 }
