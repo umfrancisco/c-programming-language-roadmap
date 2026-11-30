@@ -1,14 +1,20 @@
 #ifndef BASIC_IO_DEMO_H
 #define BASIC_IO_DEMO_H
 
-typedef struct {
+struct read_result {
   int exit;
   char *msg;
   char *content;
-} read_result;
+};
 
-read_result read_files_with_struct(char *path);
-void set_msg(read_result *r, char *new_msg);
+struct whale {
+  char name[512];
+  float length;
+  int mass;
+};
+
+struct read_result read_files_with_struct(char *path);
+void set_msg(struct read_result *r, char *new_msg);
 void reading_files();
 void basic_file_read(char *path);
 void reading_lines(char *path);

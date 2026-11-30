@@ -4,8 +4,8 @@
 
 #define MAX 1024
 
-read_result read_files_with_struct(char *path) {
-  read_result result;
+struct read_result read_files_with_struct(char *path) {
+  struct read_result result;
 
   FILE *fp;
   fp = fopen(path, "r");
@@ -31,13 +31,13 @@ read_result read_files_with_struct(char *path) {
   return result;
 }
 
-void set_msg(read_result *r, char *new_msg) {
+void set_msg(struct read_result *r, char *new_msg) {
   r->msg = new_msg;
 }
 
 void reading_files() {
-  read_result res1 = read_files_with_struct("hello.txt");
-  read_result res2 = read_files_with_struct("asdasd.txt");
+  struct read_result res1 = read_files_with_struct("hello.txt");
+  struct read_result res2 = read_files_with_struct("asdasd.txt");
   printf("res1 { exit=%d, msg=%s, content=%s }\n", res1.exit, res1.msg, res1.content);
   printf("res2 { exit=%d, msg=%s, content=%s }\n", res2.exit, res2.msg, res2.content);
 
@@ -90,12 +90,6 @@ char* read_and_copy(char *path) {
   char *start = &str[0]; // to return arrays, always return the pointer to the first element
   return start;
 }
-
-struct whale {
-  char name[512];
-  float length;
-  int mass;
-};
 
 void read_formatted_input(char *path) {
   FILE *fp;
