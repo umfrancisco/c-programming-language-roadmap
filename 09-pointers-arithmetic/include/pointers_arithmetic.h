@@ -1,0 +1,20 @@
+#ifndef POINTERS_ARITHMETIC_H
+#define POINTERS_ARITHMETIC_H
+
+struct animal {
+  char *name;
+  int size;
+};
+
+void adding_pointers();
+void changing_pointers();
+int get_str_len(char *str);
+void subtracting_pointers();
+void array_pointer_equivalence();
+void array_pointer_func_calls();
+void void_pointers();
+void memcpy_with_structs();
+void char_and_void_ptr();
+void endl();
+
+#endif
