@@ -31,8 +31,25 @@ void changing_pointers() {
   endl();
 }
 
+int get_str_len(char *str) {
+  char *start = &str[0];
+  char *curr = &str[0];
+  while (*curr != '\0') {
+    curr++;
+  }
+  return curr - start;
+}
+
+void subtracting_pointers() {
+  printf("# length of strings by subtracting pointers\n");
+  char str[] = "hello world";
+  int len = get_str_len(str);
+  printf("len = %d\n", len);
+}
+
 int main() {
   adding_pointers();
   changing_pointers();
+  subtracting_pointers();
   return 0;
 }
