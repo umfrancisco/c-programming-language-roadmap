@@ -71,10 +71,20 @@ void array_pointer_equivalence() {
   endl();
 }
 
+void array_pointer_func_calls() {
+  printf("# array and pointer equivalence on function calls\n");
+  char s[] = "antelopes";
+  char *t = "wombats";
+  
+  printf("%s = %d\n", s, get_str_len(s));
+  printf("%s = %d\n", t, get_str_len(t));
+}
+
 int main() {
   adding_pointers();
   changing_pointers();
   subtracting_pointers();
   array_pointer_equivalence();
+  array_pointer_func_calls();
   return 0;
 }
