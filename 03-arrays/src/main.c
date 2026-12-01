@@ -107,12 +107,28 @@ void print_2D_arr() {
     {4, 5, 6}
   };
 
+  int arr1[2][4] = {
+    {1, 2, 3, 4},
+    {3, 4, 5, 6}
+  };
+
   int row_size = sizeof arr / sizeof arr[0];
   int col_size = sizeof arr[0] / sizeof arr[0][0];
 
+  int row_size1 = sizeof arr1 / sizeof arr[0];
+  int col_size1 = sizeof arr1[0] / sizeof arr1[0][0]; 
+
+  printf(" > arr[2][3]\n");
   for (int row = 0; row < row_size; row++) {
     for (int col = 0; col < col_size; col++) {
       printf("arr[%d][%d] = %d\n", row, col, arr[row][col]);
+    }
+  }
+
+  printf(" > arr[2][4]\n");
+  for (int row = 0; row < row_size1; row++) {
+    for (int col = 0; col < col_size1; col++) {
+      printf("arr[%d][%d] = %d\n", row, col, arr1[row][col]);
     }
   }
 }
