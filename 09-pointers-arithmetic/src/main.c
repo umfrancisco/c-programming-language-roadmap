@@ -9,5 +9,6 @@ int main() {
   void_pointers();
   memcpy_with_structs();
   char_and_void_ptr();
+  using_my_memcpy();
   return 0;
 }

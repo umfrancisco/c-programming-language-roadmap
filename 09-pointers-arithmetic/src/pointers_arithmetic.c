@@ -105,7 +105,7 @@ void void_pointers() {
 
 void memcpy_with_structs() {
   printf("# memcpy with structs\n");
-  struct animal a = {"cat", 10};
+  struct animal a = {"cat", 4};
   struct animal b;
   memcpy(&b, &a, sizeof a);
 
@@ -120,4 +120,25 @@ void char_and_void_ptr() {
   printf("# char and void ptrs\n");
   // printf(" > %c\n", *p);
   printf(" > %c\n", *q);
+}
+
+void* my_memcpy(void *dest, void *src, int byte_count) {
+  char *s = src;
+  char *d = dest;
+
+  for (int i = 0; i < byte_count; i++) {
+    printf("%c [%p] ", *(s + i), (void *)(s + i));
+    *(d + i) = *(s + i);
+    printf("%c [%p]\n", *(s + i), (void *)(d + i));
+  }
+
+  return dest;
+}
+
+void using_my_memcpy() {
+  printf("# using my own memcpy\n");
+  char a[] = "hello";
+  char b[5];
+  my_memcpy(&b, &a, 6); // 6, not 5, because every string ends with \0
+  printf("copy = %s\n", b);
 }
