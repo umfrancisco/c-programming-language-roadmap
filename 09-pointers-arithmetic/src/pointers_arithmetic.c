@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include "../include/pointers_arithmetic.h"
 
@@ -141,4 +142,33 @@ void using_my_memcpy() {
   char b[5];
   my_memcpy(&b, &a, 6); // 6, not 5, because every string ends with \0
   printf("copy = %s\n", b);
+}
+
+int compar(const void *elem1, const void *elem2) {
+  const struct animal *animal1 = elem1;
+  const struct animal *animal2 = elem2;
+
+  if (animal1->leg_count > animal2->leg_count) {
+    return 1;
+  }
+  if (animal1->leg_count < animal2->leg_count) {
+    return -1;
+  }
+  return 0;
+}
+
+void using_compar() {
+  printf("# using compar with struct animal\n");
+  struct animal a[4] = {
+    {"dog", 4},
+    {"monkey", 2},
+    {"antelope", 4},
+    {"snake", 0}
+  };
+
+  qsort(a, 4, sizeof(struct animal), compar);
+
+  for (int i = 0; i < 4; i++) {
+    printf("%d: %s\n", a[i].leg_count, a[i].name);
+  }
 }

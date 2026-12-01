@@ -10,5 +10,6 @@ int main() {
   memcpy_with_structs();
   char_and_void_ptr();
   using_my_memcpy();
+  using_compar();
   return 0;
 }
