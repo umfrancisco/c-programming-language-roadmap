@@ -42,8 +42,9 @@ void calculate() {
   int start;
   float a, b;
   char operator;
+  const char *TITLE = "Type 1 to start, 0 to stop: ";
   
-  printf("%s", TEXT);
+  printf("%s", TITLE);
   scanf("%d", &start);
   
   while (start != 0) {
@@ -57,7 +58,7 @@ void calculate() {
       float res = doOperation(operator, a, b);
       printf("Result = %.2f\n", res);
     }
-    printf("%s", TEXT);
+    printf("%s", TITLE);
     scanf("%d", &start);
   }
 }
