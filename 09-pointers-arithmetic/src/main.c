@@ -47,9 +47,34 @@ void subtracting_pointers() {
   printf("len = %d\n", len);
 }
 
+void array_pointer_equivalence() {
+  int arr[] = {11, 22, 33, 44, 55};
+  int len = sizeof arr / sizeof arr[0];
+  int *ptr = arr;
+
+  printf("# array and pointer equivalence\n");
+  for (int i = 0; i < len; i++) {
+    printf("%d ", arr[i]);
+  }
+  endl();
+  for (int i = 0; i < len; i++) {
+    printf("%d ", ptr[i]);
+  }
+  endl();
+  for (int i = 0; i < len; i++) {
+    printf("%d ", *(arr + i));
+  }
+  endl();
+  for (int i = 0; i < len; i++) {
+    printf("%d ", *(ptr + i));
+  }
+  endl();
+}
+
 int main() {
   adding_pointers();
   changing_pointers();
   subtracting_pointers();
+  array_pointer_equivalence();
   return 0;
 }
