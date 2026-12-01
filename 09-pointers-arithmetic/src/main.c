@@ -116,6 +116,16 @@ void memcpy_with_structs() {
   printf("name of b = %s\n", b.name);
 }
 
+void char_and_void_ptr() {
+  char a = 'a';
+  void *p = &a;
+  char *q = p;
+
+  printf("# char and void ptrs\n");
+  // printf(" > %c\n", *p);
+  printf(" > %c\n", *q);
+}
+
 int main() {
   adding_pointers();
   changing_pointers();
@@ -124,5 +134,6 @@ int main() {
   array_pointer_func_calls();
   void_pointers();
   memcpy_with_structs();
+  char_and_void_ptr();
   return 0;
 }
