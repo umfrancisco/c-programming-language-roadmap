@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 
 void endl() {
   printf("\n");
@@ -80,11 +81,48 @@ void array_pointer_func_calls() {
   printf("%s = %d\n", t, get_str_len(t));
 }
 
+void print_int_arr(int *arr, int len) {
+  printf("int arr[] = ");
+  for (int i = 0; i < len; i++) {
+    printf("%d ", arr[i]);
+  }
+  endl();
+}
+
+void void_pointers() {
+  printf("# using void pointers\n");
+  char s[] = "goat";
+  char t[5];
+  memcpy(t, s, 5);
+  printf("copy = %s\n", t);
+
+  int a[] = {11, 22, 33};
+  int b[3];
+  memcpy(b, a, 3 * sizeof(int));
+  print_int_arr(b, 3);
+}
+
+struct animal {
+  char *name;
+  int size;
+};
+
+void memcpy_with_structs() {
+  printf("# memcpy with structs\n");
+  struct animal a = {"cat", 10};
+  struct animal b;
+  memcpy(&b, &a, sizeof a);
+
+  printf("name of b = %s\n", b.name);
+}
+
 int main() {
   adding_pointers();
   changing_pointers();
   subtracting_pointers();
   array_pointer_equivalence();
   array_pointer_func_calls();
+  void_pointers();
+  memcpy_with_structs();
   return 0;
 }
