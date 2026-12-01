@@ -46,7 +46,7 @@ void passing_pointers_args() {
 
 void null_pointer() {
   int *p = NULL;
-  printf("%p\n", (void *)p);
+  printf("%p\n", (void *)p); // cast to void pointer to print memory address
 }
 
 void valid_pointer_declaration() {
