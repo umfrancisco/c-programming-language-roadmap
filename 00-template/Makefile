@@ -10,6 +10,3 @@ all:
 
 clean:
 	rm -f ${TARGET}
-
-run:
-	./build/app
