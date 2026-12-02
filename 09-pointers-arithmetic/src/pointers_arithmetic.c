@@ -24,6 +24,7 @@ void adding_pointers() {
 void changing_pointers() {
   int arr[] = {11, 22, 33, 44, 55, 999};
   int *p = &arr[0];
+  // int *p = arr; same as &arr[0], always point to first element
 
   printf("# changing pointers\n");
   while (*p != 999) {
