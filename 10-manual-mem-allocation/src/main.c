@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "../include/malloc_demo.h"
 
 int main() {
@@ -16,5 +17,15 @@ int main() {
   int e = using_realloc();
   printf(">> exit = %d\n", e);
   realloc_example_2();
+
+  // Reading in Lines of Arbitrary Length
+  FILE *fp = fopen("data/foo.txt", "r");
+  char *line;
+  
+  while ((line = reading_lines(fp)) != NULL) {
+    printf("%s\n", line);
+    free(line);
+  }
+  fclose(fp);
   return 0;
 }

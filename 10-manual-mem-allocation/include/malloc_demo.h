@@ -7,5 +7,6 @@ void basic_error_check();
 void allocating_space_array();
 int using_realloc();
 void realloc_example_2();
+char* reading_lines(FILE *fp);
 
 #endif
