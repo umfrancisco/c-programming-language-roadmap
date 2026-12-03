@@ -10,5 +10,8 @@ int main() {
 
   // Allocating Space for an Array
   allocating_space_array();
+
+  // Changing Allocated Size with realloc()
+  using_realloc();
   return 0;
 }

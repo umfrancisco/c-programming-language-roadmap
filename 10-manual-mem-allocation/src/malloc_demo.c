@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
 void endl() {
   printf("\n");
@@ -79,11 +78,13 @@ void basic_error_check() {
     printf("# Error allocating 10 ints\n");
     // handle error
   }
+
+  free(x);
 }
 
 void allocating_space_array() {
   printf("# allocating space for array\n");
-  int *p = malloc(sizeof(char) * 50);
+  int *p = malloc(sizeof(int) * 50);
   for (int i = 0; i < 20; i++) {
     *(p + i) = i * 3;
   }
@@ -91,6 +92,37 @@ void allocating_space_array() {
     printf("%d ", p[i]);
   }
   endl();
+  free(p);
+}
+
+void using_realloc() {
+  printf("# using realloc\n");
+  float *p = malloc(sizeof(float) * 10);
+  
+  for (int i = 0; i < 10; i++) {
+    *(p + i) = i / 10.0;
+  }
+
+  for (int i = 0; i < 10; i++) {
+    printf("%.2f ", p[i]);
+  }
   endl();
+
+  float *new_p = realloc(p, sizeof(float) * 20);
+
+  if (new_p == NULL) {
+    printf("Error reallocating\n");
+  }
+
+  p = new_p;
+  for (int i = 10; i < 20; i++) {
+    *(p + i) = 1.0 + (i - 10) / 10.0; 
+  }
+
+  for (int i = 0; i < 20; i++) {
+    printf("%.2f ", p[i]);
+  }
+  endl();
+
   free(p);
 }
