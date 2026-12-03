@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include "../include/malloc_demo.h"
 
 int main() {
@@ -12,6 +13,7 @@ int main() {
   allocating_space_array();
 
   // Changing Allocated Size with realloc()
-  using_realloc();
+  int e = using_realloc();
+  printf(" > exit = %d\n", e);
   return 0;
 }

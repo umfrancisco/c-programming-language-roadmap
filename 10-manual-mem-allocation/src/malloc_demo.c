@@ -5,6 +5,10 @@ void endl() {
   printf("\n");
 }
 
+void print_pointer(void *ptr) {
+  printf(">> pointer value is %p\n", ptr);
+}
+
 void without_malloc() {
   printf("# without malloc\n");
   const int len = 4;
@@ -95,9 +99,10 @@ void allocating_space_array() {
   free(p);
 }
 
-void using_realloc() {
+int using_realloc() {
   printf("# using realloc\n");
   float *p = malloc(sizeof(float) * 10);
+  print_pointer(p);
   
   for (int i = 0; i < 10; i++) {
     *(p + i) = i / 10.0;
@@ -112,9 +117,12 @@ void using_realloc() {
 
   if (new_p == NULL) {
     printf("Error reallocating\n");
+    return 1;
   }
 
+  print_pointer(new_p);
   p = new_p;
+  print_pointer(p);
   for (int i = 10; i < 20; i++) {
     *(p + i) = 1.0 + (i - 10) / 10.0; 
   }
@@ -125,4 +133,5 @@ void using_realloc() {
   endl();
 
   free(p);
+  return 0;
 }
