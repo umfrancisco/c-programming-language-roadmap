@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 void endl() {
   printf("\n");
@@ -75,9 +76,21 @@ void basic_error_check() {
 
   // common pattern of error checking
   if ((x = malloc(sizeof(int) * 10)) == NULL) {
-    printf("Error allocating 10 ints\n");
+    printf("# Error allocating 10 ints\n");
     // handle error
-  } else {
-    printf("# No errors while allocating 10 ints\n");
   }
+}
+
+void allocating_space_array() {
+  printf("# allocating space for array\n");
+  int *p = malloc(sizeof(char) * 50);
+  for (int i = 0; i < 20; i++) {
+    *(p + i) = i * 3;
+  }
+  for (int i = 0; i < 20; i++) {
+    printf("%d ", p[i]);
+  }
+  endl();
+  endl();
+  free(p);
 }

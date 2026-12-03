@@ -7,5 +7,8 @@ int main() {
 
   // Error Checking
   basic_error_check();
+
+  // Allocating Space for an Array
+  allocating_space_array();
   return 0;
 }
