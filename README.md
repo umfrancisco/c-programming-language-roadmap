@@ -631,8 +631,9 @@ gcc -Wall -Wextra -Wpedantic -std=c17 -g main.c -o main
 
 | Resource | Description | Link |
 |---|---|---|
-| beej's guide | Accessible C programming guide | [Website](https://beej.us/guide/bgc/) |
+| beej's guide | Accessible C programming guide | [Website](https://beej.us/guide/bgc/html/split/) |
 | cppreference | C language and standard library reference | [Website](https://en.cppreference.com/w/c) |
+| gnu c manual | GNU C Language Intro and Reference Manual | [Website](https://www.gnu.org/software/c-intro-and-ref/manual/html_node/index.html)
 | w3 schools | Online C Tutorials | [Website](https://www.w3schools.com/c/index.php) |
 
 ---
