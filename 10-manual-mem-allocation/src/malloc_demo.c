@@ -1,13 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-
-void endl() {
-  printf("\n");
-}
-
-void print_pointer(void *ptr, char *var_name) {
-  printf(">> pointer '%s' value is %p\n", var_name, ptr);
-}
+#include "../include/utils.h"
 
 void without_malloc() {
   printf("# without malloc\n");
@@ -134,4 +127,11 @@ int using_realloc() {
 
   free(p);
   return 0;
+}
+
+void realloc_example_2() {
+  printf("# realloc example 2\n");
+  int *ptr = malloc(sizeof(int) * 4);
+  add_nums(ptr, 4);
+  print_arr(ptr, 4);
 }

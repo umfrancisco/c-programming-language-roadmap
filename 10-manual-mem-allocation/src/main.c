@@ -14,6 +14,7 @@ int main() {
 
   // Changing Allocated Size with realloc()
   int e = using_realloc();
-  printf(" > exit = %d\n", e);
+  printf(">> exit = %d\n", e);
+  realloc_example_2();
   return 0;
 }
