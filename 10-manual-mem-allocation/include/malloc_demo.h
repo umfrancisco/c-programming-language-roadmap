@@ -3,5 +3,6 @@
 
 void without_malloc();
 void using_malloc();
+void basic_error_check();
 
 #endif

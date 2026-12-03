@@ -1,5 +1,4 @@
 #include "../include/malloc_demo.h"
-#include "../include/error_checking.h"
 
 int main() {
   // Allocating and Deallocating, malloc() and free()

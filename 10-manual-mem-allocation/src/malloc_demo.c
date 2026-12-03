@@ -69,3 +69,15 @@ void using_malloc() {
 
   endl();
 }
+
+void basic_error_check() {
+  int *x;
+
+  // common pattern of error checking
+  if ((x = malloc(sizeof(int) * 10)) == NULL) {
+    printf("Error allocating 10 ints\n");
+    // handle error
+  } else {
+    printf("# No errors while allocating 10 ints\n");
+  }
+}
