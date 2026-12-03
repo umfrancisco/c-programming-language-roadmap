@@ -134,4 +134,9 @@ void realloc_example_2() {
   int *ptr = malloc(sizeof(int) * 4);
   add_nums(ptr, 4);
   print_arr(ptr, 4);
+
+  int *new_ptr = realloc(ptr, sizeof(int) * 8);
+  ptr = new_ptr;
+  add_more_nums(ptr, 4, 8);
+  print_arr(ptr, 8);
 }
