@@ -184,3 +184,19 @@ char* reading_lines(FILE *fp) {
   buf[offset] = '\0';
   return buf;
 }
+
+int foo(int *n) {
+  *n += 1;
+  if (*n > 5) {
+    return 1;
+  }
+  return 0;
+}
+
+void while_loop_example() {
+  int n = 0;
+  int flag;
+  while (flag = foo(&n), flag == 0) {
+    printf("wait... %d\n", n);
+  }
+}

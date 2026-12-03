@@ -27,5 +27,8 @@ int main() {
     free(line);
   }
   fclose(fp);
+
+  // while loop example
+  while_loop_example();
   return 0;
 }
