@@ -36,4 +36,13 @@ void comparing_number_types_sizes() {
   double d;
   long double ld;
   printf("float = %zu, double =  %zu, long double = %zu\n", sizeof f, sizeof d, sizeof ld);
+  line();
+}
+
+void hex_and_octal() {
+  int i = 0;
+  do {
+    printf("i { dec: %5d, oct: %5o, hex: %5x }\n", i, i, i);
+  } while (i++, i < 100);
+  line();
 }

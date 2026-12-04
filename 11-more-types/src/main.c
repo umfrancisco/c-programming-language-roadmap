@@ -12,5 +12,8 @@ int main() {
   
   // More Float: double and long double
   comparing_number_types_sizes();
+
+  // Hexadecimal and Octal
+  hex_and_octal();
   return 0;
 }
