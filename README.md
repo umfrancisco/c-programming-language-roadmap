@@ -120,7 +120,7 @@ Learn how C represents and manipulates data.
 - [x] Variable declaration and initialization.
 - [x] Type conversion.
 - [x] Implicit and explicit casting.
-- [ ] Constants with `const`.
+- [x] Constants with `const`.
 - [x] Preprocessor macros with `#define`.
 - [ ] Integer limits.
 
@@ -145,7 +145,7 @@ Learn how C represents and manipulates data.
 
 ### Practice Projects
 
-- [ ] Unit converter.
+- [x] Unit converter.
 - [x] Basic mathematical operations.
 - [ ] Number parity checker.
 - [ ] Bitwise calculator.
@@ -165,9 +165,9 @@ Learn how to control program execution and organize code into reusable component
 - [x] `switch`.
 - [x] `for`.
 - [x] `while`.
-- [ ] `do while`.
+- [x] `do while`.
 - [x] `break` and `continue`.
-- [ ] Nested loops.
+- [x] Nested loops.
 
 ### Functions
 
@@ -176,7 +176,7 @@ Learn how to control program execution and organize code into reusable component
 - [x] Return types.
 - [x] `void` functions.
 - [ ] Function prototypes.
-- [ ] Scope and lifetime.
+- [x] Scope and lifetime.
 - [x] Local and global variables.
 - [ ] Recursion.
 - [x] Passing arguments by value.
@@ -246,10 +246,10 @@ Topics:
 - [x] Pointer declaration.
 - [x] Pointer initialization.
 - [x] Null pointers.
-- [ ] Pointer arithmetic.
+- [x] Pointer arithmetic.
 - [x] Pointers and arrays.
-- [ ] Pointers and functions.
-- [ ] Passing pointers as arguments.
+- [x] Pointers and functions.
+- [x] Passing pointers as arguments.
 - [ ] Pointers to pointers.
 - [ ] `void*`.
 - [ ] Const pointers.
