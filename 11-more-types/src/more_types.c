@@ -1,13 +1,11 @@
 #include <stdio.h>
 #include <limits.h>
-#include "../include/utils.h"
 
 void using_unsigned_int() {
   unsigned int a = 10;
   do {
     printf("# unsigned int = %d\n", a);
   } while (a--, a > 5);
-  line();
 }
 
 void using_char_and_int() {
@@ -15,14 +13,12 @@ void using_char_and_int() {
   do {
     printf("# char = %c, number = %d\n", c, c);
   } while (c++, c != 'D');
-  line();
 }
 
 void adding_chars() {
   char d = 10;
   char e = 'B';
   printf("# adding chars = %d\n", d + e);
-  line();
 }
 
 void max_value_int() {
@@ -36,7 +32,6 @@ void comparing_number_types_sizes() {
   double d;
   long double ld;
   printf("float = %zu, double =  %zu, long double = %zu\n", sizeof f, sizeof d, sizeof ld);
-  line();
 }
 
 void hex_and_octal() {
@@ -44,5 +39,11 @@ void hex_and_octal() {
   do {
     printf("i { dec: %5d, oct: %5o, hex: %5x }\n", i, i, i);
   } while (i++, i < 100);
-  line();
+}
+
+void scientific_notation() {
+  printf("%e\n", 123456.0);
+
+  double x = 123.456e+3;
+  printf("%f\n", x);
 }
