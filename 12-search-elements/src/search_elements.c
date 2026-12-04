@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <limits.h>
+#include <stdbool.h>
 #include "../include/search_elements.h"
 
 void print_arr(int *arr, int len) {
@@ -50,4 +51,13 @@ void sort_with_max_min(int *arr, int len) {
     arr[end] = max.value;
     end--;
   }
+}
+
+bool test_if_sorted(int *arr, int len) {
+  for (int i = 0; i < len - 1; i++) {
+    if (arr[i] > arr[i + 1]) {
+      return false;
+    }
+  }
+  return true;
 }
