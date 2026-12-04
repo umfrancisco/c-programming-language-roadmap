@@ -30,5 +30,8 @@ int main() {
 
   // while loop example
   while_loop_example();
+
+  // Aligned Allocations
+  using_aligned_alloc();
   return 0;
 }

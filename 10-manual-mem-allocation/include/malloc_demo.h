@@ -9,5 +9,6 @@ int using_realloc();
 void realloc_example_2();
 char* reading_lines(FILE *fp);
 void while_loop_example();
+void using_aligned_alloc();
 
 #endif
