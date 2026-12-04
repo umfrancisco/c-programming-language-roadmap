@@ -22,10 +22,18 @@ void adding_chars() {
   char d = 10;
   char e = 'B';
   printf("# adding chars = %d\n", d + e);
+  line();
 }
 
 void max_value_int() {
   for (int i = 0; i < INT_MAX; i++) {
     printf("%d\n", i);
   }
+}
+
+void comparing_number_types_sizes() {
+  float f;
+  double d;
+  long double ld;
+  printf("float = %zu, double =  %zu, long double = %zu\n", sizeof f, sizeof d, sizeof ld);
 }
