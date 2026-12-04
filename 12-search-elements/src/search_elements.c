@@ -11,10 +11,10 @@ void print_arr(int *arr, int len) {
   printf("}\n");
 }
 
-element findMin(int *arr, int len, int start) {
+element findMin(int *arr, int start, int end) {
   int min = INT_MAX;
   element e;
-  for (int i = start; i < len; i++) {
+  for (int i = start; i <= end; i++) {
     if (arr[i] < min) {
       min = arr[i];
       e.index = i;
@@ -24,10 +24,10 @@ element findMin(int *arr, int len, int start) {
   return e;
 }
 
-element findMax(int *arr, int end) {
+element findMax(int *arr, int start, int end) {
   int max = INT_MIN;
   element e;
-  for (int i = 0; i < end; i++) {
+  for (int i = start; i <= end; i++) {
     if (arr[i] > max) {
       max = arr[i];
       e.index = i;
@@ -40,10 +40,14 @@ element findMax(int *arr, int end) {
 void sort_with_max_min(int *arr, int len) {
   int start = 0;
   int end = len - 1;
-  while (start <= end) {
-    element min = findMin(arr, len, start);
+  while (start < len / 2) {
+    element min = findMin(arr, start, end);
     arr[min.index] = arr[start];
     arr[start] = min.value;
     start++;
+    element max = findMax(arr, start, end);
+    arr[max.index] = arr[end];
+    arr[end] = max.value;
+    end--;
   }
 }

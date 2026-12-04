@@ -7,8 +7,8 @@ typedef struct {
 } element;
 
 void print_arr(int *arr, int len);
-element findMin(int *arr, int len, int start);
-element findMax(int *arr, int end);
+element findMin(int *arr, int start, int end);
+element findMax(int *arr, int start, int end);
 void sort_with_max_min(int *arr, int len);
 
 #endif
