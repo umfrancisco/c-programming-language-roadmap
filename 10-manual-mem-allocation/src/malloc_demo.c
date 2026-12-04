@@ -4,7 +4,7 @@
 
 void without_malloc() {
   printf("# without malloc\n");
-  const int len = 4;
+  int len = 4;
   int bytes = 0;
   
   int p[len];
@@ -35,7 +35,7 @@ void without_malloc() {
 
 void using_malloc() {
   printf("# using malloc\n");
-  const int len = 4;
+  int len = 4;
   int bytes = 0;
   
   int *p = malloc(sizeof(int) * len);
@@ -71,9 +71,11 @@ void basic_error_check() {
   int *x;
 
   // common pattern of error checking
-  if ((x = malloc(sizeof(int) * 10)) == NULL) {
+  if (x = malloc(sizeof(int) * 10), x == NULL) {
     printf("# Error allocating 10 ints\n");
     // handle error
+  } else {
+    printf(">> ok\n");
   }
 
   free(x);
@@ -152,7 +154,7 @@ char* reading_lines(FILE *fp) {
     return NULL;
   }
 
-  while ((c = fgetc(fp)) != '\n' && c != EOF) {
+  while (c = fgetc(fp), c != '\n' && c != EOF) {
     if (offset == bufsize - 1) {
       bufsize *= 2;
       char *new_buf = realloc(buf, bufsize);
@@ -165,7 +167,8 @@ char* reading_lines(FILE *fp) {
       buf = new_buf;
     }
 
-    buf[offset++] = c;
+    buf[offset] = c;
+    offset++;
   }
 
   if (c == EOF && offset == 0) {

@@ -22,7 +22,7 @@ int main() {
   FILE *fp = fopen("data/foo.txt", "r");
   char *line;
   
-  while ((line = reading_lines(fp)) != NULL) {
+  while (line = reading_lines(fp), line != NULL) {
     printf("%s\n", line);
     free(line);
   }
