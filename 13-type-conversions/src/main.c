@@ -22,5 +22,13 @@ int main() {
   // Character and Integer Conversions
   char_int_conversions();
   line();
+
+  // Void
+  void_ptr_conversions();
+  line();
+
+  // Explicit Conversions
+  explicit_conversions();
+  line();
   return 0;
 }

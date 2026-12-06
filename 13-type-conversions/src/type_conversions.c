@@ -76,3 +76,34 @@ void char_int_conversions() {
   float f = 12 * 2; // 24 converted to float and 24.0 stored to float
   printf("x, y = %d, %.1f\n", i, f);
 }
+
+void void_ptr_conversions() {
+  int x = 10;
+  void *p = &x;
+  int *q = p;
+
+  printf("%p, %p\n", (void *)p, (void *)q);
+}
+
+int compar(const void *elem1, const void *elem2) {
+  const int *e1 = elem1;
+  const int *e2 = elem2;
+  if (*e2 > *e1) {
+    return 1;
+  }
+  if (*e2 < *e1) {
+    return -1;
+  }
+  return 0;
+}
+
+void explicit_conversions() {
+  int a = 3;
+  int b = 3;
+  int res = compar(&a, &b);
+  printf("%d, %d = %s\n", a, b, res == 0 ? "equal" : "not equal");
+
+  int x = 3490;
+  int *ptr = &x;
+  printf("ptr to x = %p\n", (void *)ptr); // cast to void pointer (void *) to avoid a compiler warning 
+}
