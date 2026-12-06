@@ -1,0 +1,8 @@
+#ifndef TYPE_CONVERSIONS_H
+#define TYPE_CONVERSIONS_H
+
+void numeric_to_string();
+void string_to_numeric();
+void str_to_num_err_handling();
+
+#endif
