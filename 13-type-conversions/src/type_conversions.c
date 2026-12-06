@@ -62,3 +62,17 @@ void str_to_num_err_handling() {
         printf("invalid character: %c\n", *err);
     }
 }
+
+void char_int_conversions() {
+  int x = 6;
+  char c = x + '0';
+  printf("int = %d, char = %c\n", c, c);
+
+  char a = 10, b = 20;
+  int s = a + b; // integer promotion
+  printf("sum = %d\n", s);
+  
+  int i = 3 + 1.2; // 4.2 converted to int and 4 stored to int
+  float f = 12 * 2; // 24 converted to float and 24.0 stored to float
+  printf("x, y = %d, %.1f\n", i, f);
+}
