@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "../include/basic_io_demo.h"
+#include "basic_io_demo.h"
 
 void line() {
   printf("----------\n");

@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "../include/basic_io_demo.h"
+#include "basic_io_demo.h"
 
 #define MAX 1024
 
