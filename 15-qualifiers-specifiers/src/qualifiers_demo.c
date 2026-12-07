@@ -70,10 +70,32 @@ void swap(int *restrict a, int *restrict b) {
   *b = t;
 }
 
+void print_arr(int *restrict start, int *restrict end) {
+  for (int i = *start; i <= *end; i++) {
+    printf("%d ", *(start++));
+  }
+  printf("\n");
+}
+
+void arr_specific_size(int p[restrict]) { // with no size
+  printf("%d, %p\n", *p, (void *)p);
+}
+
 void using_restrict() {
   int x = 10, y = 20;
   swap(&x, &y);
   printf("x=%d, y=%d\n", x, y);
   // swap(&x, &x); // warning: passing argument 1 to ‘restrict’-qualified parameter aliases with argument 2
   loose_swap(&x, &x); // no warning
+
+  printf("----\n");
+
+  int arr[] = {1, 2, 3, 4};
+  int *start = arr;
+  int *end = &arr[3];
+  print_arr(start, end);
+
+  printf("----\n");
+
+  arr_specific_size(arr);
 }
