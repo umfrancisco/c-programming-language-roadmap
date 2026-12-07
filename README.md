@@ -53,16 +53,16 @@ Start by understanding the development environment and how C programs are compil
 - [x] Why C is still relevant.
 - [x] Compiled vs. interpreted languages.
 - [x] C compilation process:
-  - [ ] Preprocessing.
-  - [ ] Compilation.
-  - [ ] Assembly.
-  - [ ] Linking.
-- [ ] GCC and Clang compilers.
+  - [x] Preprocessing.
+  - [x] Compilation.
+  - [x] Assembly.
+  - [x] Linking.
+- [x] GCC and Clang compilers.
 - [x] Header files and source files.
 - [x] The `main()` function.
 - [x] Standard input and output.
-- [ ] Compilation flags and warnings.
-- [ ] Basic debugging.
+- [x] Compilation flags and warnings.
+- [x] Basic debugging.
 
 ### Important Concepts
 
@@ -108,12 +108,12 @@ Learn how C represents and manipulates data.
 - [x] `int`
 - [x] `float`
 - [x] `double`
-- [ ] `short`
+- [x] `short`
 - [x] `long`
-- [ ] `long long`
+- [x] `long long`
 - [x] `unsigned`
-- [ ] `bool`
-- [ ] `void`
+- [x] `bool`
+- [x] `void`
 
 ### Variables and Constants
 
@@ -122,7 +122,7 @@ Learn how C represents and manipulates data.
 - [x] Implicit and explicit casting.
 - [x] Constants with `const`.
 - [x] Preprocessor macros with `#define`.
-- [ ] Integer limits.
+- [x] Integer limits.
 
 ### Operators
 
@@ -133,14 +133,14 @@ Learn how C represents and manipulates data.
 - [ ] Bitwise operators.
 - [x] Increment and decrement.
 - [x] Ternary operator.
-- [ ] Operator precedence.
+- [x] Operator precedence.
 
 ### Additional Concepts
 
 - [x] Signed vs. unsigned integers.
 - [ ] Integer overflow.
 - [x] Floating-point precision.
-- [ ] Integer promotion.
+- [x] Integer promotion.
 - [x] Type sizes and representation.
 
 ### Practice Projects
@@ -175,7 +175,7 @@ Learn how to control program execution and organize code into reusable component
 - [x] Function parameters.
 - [x] Return types.
 - [x] `void` functions.
-- [ ] Function prototypes.
+- [x] Function prototypes.
 - [x] Scope and lifetime.
 - [x] Local and global variables.
 - [ ] Recursion.
