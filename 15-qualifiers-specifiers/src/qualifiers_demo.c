@@ -7,8 +7,6 @@ void const_and_pointers() {
   p++;
   printf("%d, %p\n", *p, (void *)p);
 
-  printf("----\n");
-
   // const int *p == int const *p
   // int *const ptr; // cant modify with pointer arithmetic
   // ptr++; // error
@@ -20,7 +18,6 @@ void const_and_pointers() {
   printf("n = %d\n", *p1);
 
   // const int *const p; // both const int and pointer to int
-  printf("----\n");
 }
 
 void more_const_pointers() {
@@ -77,25 +74,57 @@ void print_arr(int *restrict start, int *restrict end) {
   printf("\n");
 }
 
-void arr_specific_size(int p[restrict]) { // with no size
-  printf("%d, %p\n", *p, (void *)p);
+void arr_no_specific_size(int arr[restrict]) { // with no size
+  printf("%d, %p\n", *arr, (void *)arr);
+}
+
+void arr_specific_size(int arr[restrict 5]) {
+  for (int i = 0; i < 5; i++) {
+    printf("%d ", arr[i]);
+  }
+  printf("\n");
 }
 
 void using_restrict() {
   int x = 10, y = 20;
+  printf("before: x=%d, y=%d\n", x, y);
   swap(&x, &y);
-  printf("x=%d, y=%d\n", x, y);
+  printf("after:  x=%d, y=%d\n", x, y);
   // swap(&x, &x); // warning: passing argument 1 to ‘restrict’-qualified parameter aliases with argument 2
   loose_swap(&x, &x); // no warning
-
-  printf("----\n");
 
   int arr[] = {1, 2, 3, 4};
   int *start = arr;
   int *end = &arr[3];
   print_arr(start, end);
 
-  printf("----\n");
+  arr_no_specific_size(arr);
 
-  arr_specific_size(arr);
+  int a[] = {1, 2, 3, 4, 5};
+  arr_specific_size(a);
 }
+
+void using_volatile() {
+  int x = 100;
+  volatile int *p = &x; // this ptr might change at any time for reasons outside this program code
+  printf("%p\n", (void *)p);
+}
+
+void using_auto() {
+  int a = 2; // auto is default
+  auto int b = 3; // automatically deallocated when the scope is exited
+  printf("%d, %d\n", a, b);
+}
+
+void counter() {
+  static int count = 1; // This is initialized one time
+  printf("This has been called %d time(s)\n", count++);
+}
+
+void using_static() {
+  for (int i = 0; i < 3; i++) {
+    counter();
+  }
+}
+
+char hello[] = "hello from c programming language";
