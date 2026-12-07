@@ -30,5 +30,8 @@ int main() {
 
   using_static();
   endl();
+  
+  using_register();
+  endl();
   return 0;
 }

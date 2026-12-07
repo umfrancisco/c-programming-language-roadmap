@@ -8,5 +8,6 @@ void using_restrict();
 void using_volatile();
 void using_auto();
 void using_static();
+void using_register();
 
 #endif

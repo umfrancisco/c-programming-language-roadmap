@@ -1,5 +1,7 @@
 #include <stdio.h>
 
+char hello[] = "hello from c programming language";
+
 void const_and_pointers() {
   int x[] = {10, 20};
   const int *p = x; // pointer to first element
@@ -127,4 +129,12 @@ void using_static() {
   }
 }
 
-char hello[] = "hello from c programming language";
+void using_register() {
+  register int a;
+  for (a = 0; a < 5; a++) {
+    printf("%d ", a);
+  }
+  printf("\n");
+
+  // int *p = &a; // COMPILER ERROR! Can't take address of a register
+}
