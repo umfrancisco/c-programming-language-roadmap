@@ -5,7 +5,7 @@ SRC = ${wildcard src/*.c}
 TARGET=build/app
 
 all:
-	mkdir -p build include
+	mkdir -p build
 	${CC} ${CFLAGS} ${SRC} -o ${TARGET}
 
 clean:
