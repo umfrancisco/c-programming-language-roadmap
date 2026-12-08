@@ -259,7 +259,7 @@ Topics:
 ### Practice Projects
 
 - [x] Reverse an array.
-- [ ] Find the largest and smallest elements.
+- [x] Find the largest and smallest elements.
 - [ ] Implement your own `strlen()`.
 - [ ] Implement your own `strcmp()`.
 - [ ] Reverse a string using pointers.
