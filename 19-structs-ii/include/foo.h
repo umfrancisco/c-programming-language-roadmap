@@ -24,6 +24,7 @@ struct spaceship {
   struct cabin_information ci;
 };
 
+void structs_with_malloc_free();
 void nested_structs_and_arrays();
 
 #endif
