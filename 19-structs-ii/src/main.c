@@ -12,5 +12,7 @@ int main() {
   nested_structs_and_arrays();
   line();
   structs_with_malloc_free();
+  line();
+  anonymous_structs();
   return 0;
 }

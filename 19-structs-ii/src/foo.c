@@ -36,7 +36,7 @@ void print_boat(struct boat *b) {
 
 void structs_with_malloc_free() {
   printf("# %s\n", __func__);
-  
+
   struct boat *b = new_boat();
   print_boat(b);
   free(b);
@@ -70,4 +70,36 @@ void nested_structs_and_arrays() {
       printf(" > %s (%svaccinated)\n", b.ps[i].name, b.ps[i].covid_vaccinated ? "": "not ");
     }
   }
+}
+
+typedef struct {
+  char *name;
+  int leg_count;
+} animal;
+
+animal* new_dog(char *name) {
+  animal *dog = (animal *)malloc(sizeof(animal));
+  dog->name = name;
+  dog->leg_count = 4;
+  return dog;
+} 
+
+void anonymous_structs() {
+  struct {
+    char *name;
+    int leg_count, speed;
+  } a, b, c; // 3 variables of this struct type
+
+  a.name = "antelope";
+  a.leg_count = 4;
+  a.speed = 120;
+  (void)b;
+  (void)c;
+
+  printf("a { name: %s, leg_count: %d, speed: %d }\n", a.name, a.leg_count, a.speed);
+
+  animal *dog = new_dog("bob");
+
+  printf("dog { name: %s, leg_count: %d }\n", dog->name, dog->leg_count);
+  free(dog);
 }

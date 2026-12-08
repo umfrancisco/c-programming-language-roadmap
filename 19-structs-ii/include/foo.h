@@ -26,5 +26,6 @@ struct spaceship {
 
 void structs_with_malloc_free();
 void nested_structs_and_arrays();
+void anonymous_structs();
 
 #endif
