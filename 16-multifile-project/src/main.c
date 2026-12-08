@@ -1,14 +1,17 @@
 #include <stdio.h>
-#include "foo.h"
+#include "../include/foo.h"
 
 int main() {
   printf("hello world\n");
 
-  int x = 2, y = 3, res;
-  add(&x, &y, &res);
-  printf("res=%d\n", res);
+  int x = 2, y = 3, z;
+  add(&x, &y, &z);
+  printf("z=%d\n", z);
+
+  subtract(&x, &y, &z);
+  printf("z=%d\n", z);
   
-  int res1 = sum(2, 3);
-  printf("res1=%d\n", res1);
+  int w = sum(2, 3);
+  printf("w=%d\n", w);
   return 0;
 }
