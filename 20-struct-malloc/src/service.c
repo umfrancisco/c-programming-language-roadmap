@@ -4,7 +4,15 @@
 #include "../include/service.h"
 
 static int count = 0;
-user users[8 * sizeof(user)];
+
+void save_user(user *u) {
+  printf("** writing file **\n");
+  FILE *fp;
+  fp = fopen("data/users.csv", "w");
+  fprintf(fp, "%s,%d\n", u->email, u->birth_year);
+  printf("** write success **\n");
+  fclose(fp);
+}
 
 user* new_user(char *email, int birth_year) {
   user *u = (user *)malloc(sizeof(user));
@@ -19,8 +27,9 @@ void create_user() {
   printf("> Type email and birth year separated by spaces: ");
   scanf("%s %d", email, &birth_year);
   user *u = new_user(email, birth_year);
-  users[count++] = *u;
-  printf("** Success! User #%d created and saved **\n", count);
+  save_user(u);
+  printf("** Success! User #%d created and saved **\n", ++count);
+  count++;
   printf("> user { %s, %d }\n", u->email, u->birth_year);
 }
 
@@ -36,7 +45,7 @@ void print_prompt() {
         exit(EXIT_SUCCESS);
       case 1:
         printf("> You selected 1: Create user\n");
-        create_user(users);
+        create_user();
         break;
       case 2:
         printf("> You selected 2: Show users\n");
