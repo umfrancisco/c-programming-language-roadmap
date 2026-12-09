@@ -3,30 +3,6 @@
 #include <stdbool.h>
 #include "../include/service.h"
 
-static int count = 0;
-const char path[] = "data/users.csv";
-
-void save_user(user *u) {
-  printf("** writing file... **\n");
-  FILE *fp;
-  fp = fopen(path, "a");
-  fprintf(fp, "%s,%d\n", u->email, u->birth_year);
-  printf("** write success! **\n");
-  fclose(fp);
-}
-
-void read_user_file() {
-  FILE *fp;
-  int c;
-
-  fp = fopen(path, "r");
-  while (c = fgetc(fp), c != EOF) {
-    printf("%c", c);
-  }
-  printf("\n");
-  fclose(fp);
-}
-
 user* new_user(char *email, int birth_year) {
   user *u = (user *)malloc(sizeof(user));
   u->email = email;
@@ -37,12 +13,9 @@ user* new_user(char *email, int birth_year) {
 void create_user() {
   char email[16];
   int birth_year;
-  printf("> Type email and birth year separated by spaces: ");
+  printf("> Type email and birth year: ");
   scanf("%s %d", email, &birth_year);
   user *u = new_user(email, birth_year);
-  save_user(u);
-  printf("** Success! User #%d created and saved **\n", ++count);
-  count++;
   printf("> user { %s, %d }\n", u->email, u->birth_year);
 }
 
@@ -62,7 +35,6 @@ void print_prompt() {
         break;
       case 2:
         printf("> You selected 2: Show users\n");
-        read_user_file();
         break;
       case 3:
         printf("> You selected 3: Update user\n");
