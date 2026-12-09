@@ -4,13 +4,26 @@
 #include "../include/service.h"
 
 static int count = 0;
+const char path[] = "data/users.txt";
 
 void save_user(user *u) {
-  printf("** writing file **\n");
+  printf("** writing file... **\n");
   FILE *fp;
-  fp = fopen("data/users.csv", "w");
+  fp = fopen(path, "a");
   fprintf(fp, "%s,%d\n", u->email, u->birth_year);
-  printf("** write success **\n");
+  printf("** write success! **\n");
+  fclose(fp);
+}
+
+void read_user_file() {
+  FILE *fp;
+  int c;
+
+  fp = fopen(path, "r");
+  while (c = fgetc(fp), c != EOF) {
+    printf("%c", c);
+  }
+  printf("\n");
   fclose(fp);
 }
 
@@ -49,6 +62,7 @@ void print_prompt() {
         break;
       case 2:
         printf("> You selected 2: Show users\n");
+        read_user_file();
         break;
       case 3:
         printf("> You selected 3: Update user\n");
