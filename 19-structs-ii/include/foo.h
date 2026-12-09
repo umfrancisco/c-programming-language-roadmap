@@ -4,25 +4,25 @@
 #define MAX_PASSENGERS 8
 #define bool _Bool
 
-struct passenger {
+typedef struct {
   char *name;
   bool covid_vaccinated;
-};
+} passenger;
 
-struct boat {
+typedef struct {
   char *name;
-  struct passenger ps[MAX_PASSENGERS];
-};
+  passenger ps[MAX_PASSENGERS];
+} boat;
 
-struct cabin_information {
+typedef struct {
   int window_count;
   int o2level;
-};
+} cabin_information;
 
-struct spaceship {
+typedef struct {
   char *manufacturer;
-  struct cabin_information ci;
-};
+  cabin_information ci;
+} spaceship;
 
 void structs_with_malloc_free();
 void nested_structs_and_arrays();
