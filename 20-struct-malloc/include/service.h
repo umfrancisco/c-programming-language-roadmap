@@ -2,9 +2,7 @@
 #define SERVICE_H
 
 typedef struct {
-  char *username;
   char *email;
-  char *password;
   int birth_year;
 } user;
 
