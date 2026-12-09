@@ -1,6 +1,26 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
+#include "../include/service.h"
+
+user* new_user(char *username, char *email, char *password, int birth_year) {
+  user *u = (user *)malloc(sizeof(user));
+  u->username = username;
+  u->email = email;
+  u->password = password;
+  u->birth_year = birth_year;
+  return u;
+}
+
+void create_user() {
+  char username[16], email[16], password[16];
+  int birth_year;
+  printf(" > Type username, email, password and birth year separated by spaces: ");
+  scanf("%s %s %s %d", username, email, password, &birth_year);
+  printf(" ** Success! User created **\n");
+  user *u = new_user(username, email, password, birth_year);
+  printf(" > user { %s, %s, %s, %d }\n", u->username, u->email, u->password, u->birth_year);
+}
 
 void print_prompt() {
   do {
@@ -14,6 +34,7 @@ void print_prompt() {
         exit(EXIT_SUCCESS);
       case 1:
         printf(" > You selected 1: Create user\n");
+        create_user();
         break;
       case 2:
         printf(" > You selected 2: Find user\n");

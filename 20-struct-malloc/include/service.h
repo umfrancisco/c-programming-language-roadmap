@@ -5,7 +5,7 @@ typedef struct {
   char *username;
   char *email;
   char *password;
-  unsigned short birth_year;
+  int birth_year;
 } user;
 
 void print_prompt();
