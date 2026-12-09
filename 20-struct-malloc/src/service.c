@@ -2,29 +2,12 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include "../include/service.h"
+#include "../include/utils.h"
 
-static user users[8];
-static int count = 0;
+user users[8];
+int count = 0;
 char email[16];
 int birth_year;
-
-int str_len(char *str) {
-  int count = 0;
-  while (str[count] != '\0') {
-    count++;
-  }
-  return count;
-}
-
-char* str_copy(char *str) {
-  int len = str_len(str);
-  char *copy = (char *)malloc(sizeof(char) * (len + 1));
-  for (int i = 0; i < len; i++) {
-    *(copy + i) = *(str + i);
-  }
-  copy[len] = '\0';
-  return copy;
-}
 
 user* new_user(char *email, int birth_year) {
   user *u = (user *)malloc(sizeof(user));
@@ -44,11 +27,13 @@ void create_user() {
 }
 
 void print_user_arr() {
+  print_line();
   for (int i = 0; i < 8; i++) {
     if (users[i].email != NULL) {
       printf("> %s, %d\n", users[i].email, users[i].birth_year);
     }
   }
+  print_line();
 }
 
 void print_prompt() {
