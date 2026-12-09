@@ -4,7 +4,7 @@
 #include "../include/service.h"
 
 static int count = 0;
-const char path[] = "data/users.txt";
+const char path[] = "data/users.csv";
 
 void save_user(user *u) {
   printf("** writing file... **\n");
