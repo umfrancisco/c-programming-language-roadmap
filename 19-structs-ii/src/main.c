@@ -16,5 +16,7 @@ int main() {
   anonymous_structs();
   line();
   self_referential_structs();
+  line();
+  using_linked_lists();
   return 0;
 }

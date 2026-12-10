@@ -104,16 +104,12 @@ void anonymous_structs() {
   free(dog);
 }
 
-struct node* new_node() {
-  return malloc(sizeof(struct node));
-}
-
 void self_referential_structs() {
-  struct node *head = new_node();
+  struct node *head = malloc(sizeof(struct node));
   head->data = 11;
-  head->next = new_node();
+  head->next = malloc(sizeof(struct node));
   head->next->data = 22;
-  head->next->next = new_node();
+  head->next->next = malloc(sizeof(struct node));
   head->next->next->data = 33;
   head->next->next->next = NULL;
   for (struct node *cur = head; cur != NULL; cur = cur->next) {
@@ -124,4 +120,30 @@ void self_referential_structs() {
   free(head->next->next);
   free(head->next);
   free(head);
+}
+
+void using_linked_lists() {
+  struct node *head = malloc(sizeof(struct node));
+  struct node *cur = head;
+  int count = 0;
+  int end = 10;
+  
+  do {
+    if (count == end - 1) {
+      cur->data = count + 1;
+      cur->next = NULL;
+      break;
+    }
+    cur->data = count + 1;
+    cur->next = count < end ? malloc(sizeof(struct node)) : NULL;
+    cur = cur->next;
+    count++;
+  } while (count < end);
+
+  cur = head;
+  while (cur != NULL) {
+    printf("%d ", cur->data);
+    cur = cur->next;
+  }
+  printf("\n");
 }
