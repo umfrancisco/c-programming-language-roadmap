@@ -57,9 +57,11 @@ void print_prompt() {
         break;
       case 3:
         printf("> You selected 3: Update user\n");
+        // TODO
         break;
       case 4:
         printf("> You selected 4: Delete user\n");
+        // TODO
         break;
       default:
         printf("> unknown option\n");
