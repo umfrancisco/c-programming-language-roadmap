@@ -4,7 +4,7 @@
 #include "../include/foo.h"
 
 spaceship* new_spaceship() {
-  spaceship *s_ptr = (spaceship *)malloc(sizeof(spaceship));
+  spaceship *s_ptr = malloc(sizeof(spaceship));
   s_ptr->manufacturer = "General Products";
   s_ptr->ci.window_count = 8;
   s_ptr->ci.o2level = 21;
@@ -12,7 +12,7 @@ spaceship* new_spaceship() {
 }
 
 boat* new_boat() {
-  boat *b_ptr = (boat *)malloc(sizeof(boat));
+  boat *b_ptr = malloc(sizeof(boat));
   b_ptr->name = "Flying Dutch";
   b_ptr->ps[0].name = "John Doe";
   b_ptr->ps[0].covid_vaccinated = true;
@@ -78,7 +78,7 @@ typedef struct {
 } animal;
 
 animal* new_dog(char *name) {
-  animal *dog = (animal *)malloc(sizeof(animal));
+  animal *dog = malloc(sizeof(animal));
   dog->name = name;
   dog->leg_count = 4;
   return dog;
@@ -102,4 +102,26 @@ void anonymous_structs() {
 
   printf("dog { name: %s, leg_count: %d }\n", dog->name, dog->leg_count);
   free(dog);
+}
+
+struct node* new_node() {
+  return malloc(sizeof(struct node));
+}
+
+void self_referential_structs() {
+  struct node *head = new_node();
+  head->data = 11;
+  head->next = new_node();
+  head->next->data = 22;
+  head->next->next = new_node();
+  head->next->next->data = 33;
+  head->next->next->next = NULL;
+  for (struct node *cur = head; cur != NULL; cur = cur->next) {
+    int *ptr_n = &cur->data;
+    printf("val: %d, addr: %p\n", cur->data, (void *)ptr_n);
+  }
+  free(head->next->next->next);
+  free(head->next->next);
+  free(head->next);
+  free(head);
 }

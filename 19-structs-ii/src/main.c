@@ -14,5 +14,7 @@ int main() {
   structs_with_malloc_free();
   line();
   anonymous_structs();
+  line();
+  self_referential_structs();
   return 0;
 }

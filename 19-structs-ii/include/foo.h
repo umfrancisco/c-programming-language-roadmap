@@ -4,6 +4,9 @@
 #define MAX_PASSENGERS 8
 #define bool _Bool
 
+// for objects and data types    -> typedef struct
+// for operations and low level  -> struct
+
 typedef struct {
   char *name;
   bool covid_vaccinated;
@@ -24,8 +27,14 @@ typedef struct {
   cabin_information ci;
 } spaceship;
 
+struct node {
+  int data;
+  struct node *next;
+};
+
 void structs_with_malloc_free();
 void nested_structs_and_arrays();
 void anonymous_structs();
+void self_referential_structs();
 
 #endif
