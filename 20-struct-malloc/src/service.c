@@ -10,7 +10,7 @@ char email[16];
 int birth_year;
 
 user* new_user(char *email, int birth_year) {
-  user *u = (user *)malloc(sizeof(user));
+  user *u = malloc(sizeof(user));
   u->email = email;
   u->birth_year = birth_year;
   return u;
@@ -23,6 +23,7 @@ void create_user() {
   users[count].email = str_copy(u->email);
   users[count].birth_year = u->birth_year;
   count++;
+  free(u);
   printf("> user { %s, %d }\n", users[count - 1].email, users[count - 1].birth_year);
 }
 

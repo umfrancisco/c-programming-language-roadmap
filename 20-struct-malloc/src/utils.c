@@ -11,7 +11,7 @@ int str_len(char *str) {
 
 char* str_copy(char *str) {
   int len = str_len(str);
-  char *copy = (char *)malloc(sizeof(char) * (len + 1));
+  char *copy = malloc(sizeof(char) * (len + 1));
   for (int i = 0; i < len; i++) {
     *(copy + i) = *(str + i);
   }
