@@ -18,5 +18,7 @@ int main() {
   self_referential_structs();
   line();
   using_linked_lists();
+  line();
+  flexible_array_members();
   return 0;
 }

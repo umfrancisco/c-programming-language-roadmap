@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include <stdlib.h>
 #include <stdbool.h>
 #include "../include/foo.h"
@@ -146,4 +147,24 @@ void using_linked_lists() {
     cur = cur->next;
   }
   printf("\n");
+}
+
+struct len_string {
+  int length;
+  char data[]; // only works if the flexible array member is the last field in the struct
+};
+
+struct len_string* len_string_from_c_str(char *s) {
+  int len = strlen(s);
+  struct len_string *ls = malloc(sizeof *ls + len);
+  ls->length = len;
+  memcpy(ls->data, s, len);
+  printf("sizeof *ls = %d\n", (int)sizeof *ls);
+  return ls;
+}
+
+void flexible_array_members() {
+  char *s = "hello";
+  struct len_string *ls = len_string_from_c_str(s);
+  printf("# result = %s\n", ls->data);
 }

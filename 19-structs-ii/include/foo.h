@@ -37,5 +37,6 @@ void nested_structs_and_arrays();
 void anonymous_structs();
 void self_referential_structs();
 void using_linked_lists();
+void flexible_array_members();
 
 #endif
