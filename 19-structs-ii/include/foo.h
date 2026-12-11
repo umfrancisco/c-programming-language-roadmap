@@ -40,5 +40,6 @@ void using_linked_lists();
 void flexible_array_members();
 void padding_bytes();
 void fake_oop();
+void using_unions();
 
 #endif

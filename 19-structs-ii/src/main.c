@@ -24,5 +24,7 @@ int main() {
   padding_bytes();
   line();
   fake_oop();
+  line();
+  using_unions();
   return 0;
 }

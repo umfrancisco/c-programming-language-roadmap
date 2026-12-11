@@ -210,3 +210,23 @@ void fake_oop() {
   print_child(&c);
   print_parent(&c);
 }
+
+union foo_1 {
+  float a;
+  short b;
+};
+
+void using_unions() {
+  union foo_1 x;
+  x.a = 3.14159;
+  printf("%f\n", x.a);
+  printf("%d\n", x.b);
+  
+  float *foo_float_ptr = (float *)&x;
+  short *foo_short_ptr = (short *)&x;
+  
+  printf("-> %f\n", *foo_float_ptr);
+  
+  x.b = 9;
+  printf("-> %d\n", *foo_short_ptr);
+}
