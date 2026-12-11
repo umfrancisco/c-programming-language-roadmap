@@ -6,32 +6,35 @@
 
 user users[8];
 int count = 0;
+char name[16];
 char email[16];
 int birth_year;
 
-user* new_user(char *email, int birth_year) {
+user* new_user(char *name, char *email, int birth_year) {
   user *u = malloc(sizeof(user));
+  u->name = name;
   u->email = email;
   u->birth_year = birth_year;
   return u;
 }
 
 void create_user() {
-  printf("> Type email and birth year: ");
-  scanf("%s %d", email, &birth_year);
-  user *u = new_user(email, birth_year);
+  printf("> Type name, email and birth year: ");
+  scanf("%s %s %d", name, email, &birth_year);
+  user *u = new_user(name, email, birth_year);
+  users[count].name = str_copy(u->name);
   users[count].email = str_copy(u->email);
   users[count].birth_year = u->birth_year;
   count++;
   free(u);
-  printf("> user { %s, %d }\n", users[count - 1].email, users[count - 1].birth_year);
+  printf("> user { %s, %s, %d }\n", users[count - 1].name, users[count - 1].email, users[count - 1].birth_year);
 }
 
 void print_user_arr() {
   print_line();
   for (int i = 0; i < 8; i++) {
     if (users[i].email != NULL) {
-      printf("> %s, %d\n", users[i].email, users[i].birth_year);
+      printf("> %s, %s, %d\n", users[i].name, users[i].email, users[i].birth_year);
     }
   }
   print_line();
