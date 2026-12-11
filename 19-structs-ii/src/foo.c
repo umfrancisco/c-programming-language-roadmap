@@ -2,6 +2,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stdbool.h>
+#include <stddef.h>
 #include "../include/foo.h"
 
 spaceship* new_spaceship() {
@@ -167,4 +168,21 @@ void flexible_array_members() {
   char *s = "hello";
   struct len_string *ls = len_string_from_c_str(s);
   printf("# result = %s\n", ls->data);
+}
+
+void padding_bytes() {
+  struct foo {
+    int a;
+    char b;
+    int c;
+    char d;
+  };
+
+  printf("sum  = %zu\n", sizeof(int) + sizeof(char) + sizeof(int) + sizeof(char));
+  printf("size = %zu\n", sizeof(struct foo));
+
+  printf("offsetof a = %zu\n", offsetof(struct foo, a));
+  printf("offsetof b = %zu\n", offsetof(struct foo, b));
+  printf("offsetof c = %zu\n", offsetof(struct foo, c));
+  printf("offsetof d = %zu\n", offsetof(struct foo, d));
 }

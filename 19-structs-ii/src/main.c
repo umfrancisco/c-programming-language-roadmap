@@ -20,5 +20,7 @@ int main() {
   using_linked_lists();
   line();
   flexible_array_members();
+  line();
+  padding_bytes();
   return 0;
 }
