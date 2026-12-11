@@ -1,3 +1,0 @@
-// Read a line of arbitrary size from a file
-// Returns a pointer to the line.
-// Returns NULL on EOF or error.

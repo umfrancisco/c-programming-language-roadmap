@@ -1,3 +1,0 @@
-B
-x = 32
-hello world
