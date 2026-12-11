@@ -56,6 +56,11 @@ void selection_sort(int *arr, int len) {
   int end = len;
   while (end > 0) {
     struct max *max = find_max(arr, end);
+    if (max->value == arr[end - 1]) {
+      free(max);
+      end--;
+      continue;
+    }
     int temp = arr[end - 1];
     arr[end - 1] = max->value;
     arr[max->index] = temp;
