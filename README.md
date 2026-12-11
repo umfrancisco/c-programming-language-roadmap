@@ -231,7 +231,7 @@ Topics:
 - [ ] `strncpy()`.
 - [ ] `strcmp()`.
 - [ ] `strcat()`.
-- [ ] `fgets()`.
+- [x] `fgets()`.
 - [ ] String manipulation.
 
 ## 4.3 Pointers
@@ -250,8 +250,8 @@ Topics:
 - [x] Pointers and arrays.
 - [x] Pointers and functions.
 - [x] Passing pointers as arguments.
-- [ ] Pointers to pointers.
-- [ ] `void*`.
+- [x] Pointers to pointers.
+- [x] `void*`.
 - [ ] Const pointers.
 - [ ] Dangling pointers.
 - [ ] Wild pointers.
@@ -260,10 +260,10 @@ Topics:
 
 - [x] Reverse an array.
 - [x] Find the largest and smallest elements.
-- [ ] Implement your own `strlen()`.
-- [ ] Implement your own `strcmp()`.
-- [ ] Reverse a string using pointers.
-- [ ] Swap two variables using pointers.
+- [x] Implement your own `strlen()`.
+- [x] Implement your own `strcmp()`.
+- [x] Reverse a string using pointers.
+- [x] Swap two variables using pointers.
 - [ ] Implement a simple string manipulation library.
 
 **Important:** Spend enough time understanding what happens in memory when declaring variables, creating pointers, dereferencing them, and passing them to functions.
@@ -289,10 +289,10 @@ This is one of the most important aspects of C because developers are responsibl
 
 ## 5.2 Dynamic Memory Allocation
 
-- [ ] `malloc()`.
-- [ ] `calloc()`.
-- [ ] `realloc()`.
-- [ ] `free()`.
+- [x] `malloc()`.
+- [x] `calloc()`.
+- [x] `realloc()`.
+- [x] `free()`.
 
 ## 5.3 Memory Management Problems
 
@@ -332,15 +332,15 @@ Learn how to create custom data structures and organize related information.
 ### Topics
 
 - [x] `struct`.
-- [ ] `typedef`.
-- [ ] `enum`.
-- [ ] `union`.
+- [x] `typedef`.
+- [x] `enum`.
+- [x] `union`.
 - [ ] Nested structures.
 - [ ] Pointers to structures.
 - [ ] Structure padding and alignment.
 - [ ] Bit fields.
 - [ ] Passing structures to functions.
-- [ ] Structure pointers and the `->` operator.
+- [x] Structure pointers and the `->` operator.
 
 ### Practice Projects
 
@@ -437,9 +437,9 @@ Learn how C interacts with the operating system and filesystem.
 
 ## 8.1 File Handling
 
-- [ ] `FILE*`.
-- [ ] `fopen()`.
-- [ ] `fclose()`.
+- [x] `FILE*`.
+- [x] `fopen()`.
+- [x] `fclose()`.
 - [ ] `fread()`.
 - [ ] `fwrite()`.
 - [ ] `fprintf()`.
