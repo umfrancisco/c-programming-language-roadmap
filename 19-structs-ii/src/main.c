@@ -22,5 +22,7 @@ int main() {
   flexible_array_members();
   line();
   padding_bytes();
+  line();
+  fake_oop();
   return 0;
 }

@@ -186,3 +186,27 @@ void padding_bytes() {
   printf("offsetof c = %zu\n", offsetof(struct foo, c));
   printf("offsetof d = %zu\n", offsetof(struct foo, d));
 }
+
+struct parent {
+  int a, b;
+};
+
+struct child {
+  struct parent super;
+  int c, d;
+};
+
+void print_parent(void *ptr) {
+  struct parent *self = ptr;
+  printf("Parent: %d, %d\n", self->a, self->b);
+}
+
+void print_child(struct child *self) {
+  printf("Child: %d, %d\n", self->c, self->d);
+}
+
+void fake_oop() {
+  struct child c = {.super.a=1, .super.b=2, .c=3, .d=4};
+  print_child(&c);
+  print_parent(&c);
+}
