@@ -4,11 +4,11 @@
 #include "../include/service.h"
 #include "../include/utils.h"
 
-user users[8];
-int count = 0;
-char name[16];
-char email[16];
-int birth_year;
+static user users[8];
+static int count = 0;
+static char name[16];
+static char email[16];
+static int birth_year;
 
 user* new_user(char *name, char *email, int birth_year) {
   user *u = malloc(sizeof(user));
@@ -28,6 +28,39 @@ void create_user() {
   count++;
   free(u);
   printf("> user { %s, %s, %d }\n", users[count - 1].name, users[count - 1].email, users[count - 1].birth_year);
+}
+
+int find_user() {
+  printf("> Type the email: ");
+  scanf("%s", email);
+  int index = -1;
+  for (int i = 0; i < count; i++) {
+    int this_email = str_len(email);
+    int users_email = str_len(users[i].email);
+    bool is_equal = str_compar(users[i].email, users_email, email, this_email);
+    if (is_equal) {
+      index = i;
+      return index;
+    }
+  }
+  return index;
+}
+
+void update_user() {
+  int index = find_user();
+  if (index == -1) {
+    printf("> User email not found...\n");
+    return;
+  }
+  printf("> Found at index = %d\n", index);
+  printf("> Type the updated name, email and birth year: ");
+  scanf("%s %s %d", name, email, &birth_year);
+  user *u = new_user(name, email, birth_year);
+  users[index].name = str_copy(u->name);
+  users[index].email = str_copy(u->email);
+  users[index].birth_year = u->birth_year;
+  free(u);
+  printf("> updated { %s, %s, %d }\n", users[index].name, users[index].email, users[index].birth_year);
 }
 
 void print_user_arr() {
@@ -60,7 +93,7 @@ void print_prompt() {
         break;
       case 3:
         printf("> You selected 3: Update user\n");
-        // TODO
+        update_user();
         break;
       case 4:
         printf("> You selected 4: Delete user\n");
