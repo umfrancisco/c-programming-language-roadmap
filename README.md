@@ -395,7 +395,7 @@ This stage is also important for developing problem-solving skills.
 
 ### Sorting
 
-- [ ] Bubble sort.
+- [x] Bubble sort.
 - [ ] Selection sort.
 - [ ] Insertion sort.
 - [ ] Merge sort.
