@@ -17,37 +17,36 @@ int* copy_arr(int *arr, int len) {
   return c;
 }
 
+void swap(int *a, int *b) {
+  if (*a == *b) {
+    return;
+  }
+  int temp = *a;
+  *a = *b;
+  *b = temp;
+}
+
 void bubble_sort(int *arr, int len) {
   printf("# %s\n", __func__);
   print_arr(arr, len);
   for (int i = 0; i < len; i++) {
     for (int j = 0; j < len - 1; j++) {
       if (arr[j] > arr[j + 1]) {
-        int temp = arr[j + 1];
-        arr[j + 1] = arr[j];
-        arr[j] = temp;
+        swap(&arr[j], &arr[j + 1]);
       }
     }
   }
   print_arr(arr, len);
 }
 
-struct max {
-  int value;
-  int index;
-};
-
-struct max* find_max(int *arr, int len) {
-  struct max *max = malloc(sizeof(struct max));
-  max->value = arr[0];
-  max->index = 0;
+int find_max(int *arr, int len) {
+  int max_index = 0;
   for (int i = 0; i < len; i++) {
-    if (arr[i] > max->value) {
-      max->value = arr[i];
-      max->index = i;
+    if (arr[i] > arr[max_index]) {
+      max_index = i;
     }
   }
-  return max;
+  return max_index;
 }
 
 void selection_sort(int *arr, int len) {
@@ -55,17 +54,28 @@ void selection_sort(int *arr, int len) {
   print_arr(arr, len);
   int end = len;
   while (end > 0) {
-    struct max *max = find_max(arr, end);
-    if (max->value == arr[end - 1]) {
-      free(max);
+    int max_index = find_max(arr, end);
+    if (arr[max_index] == arr[end - 1]) {
       end--;
       continue;
     }
-    int temp = arr[end - 1];
-    arr[end - 1] = max->value;
-    arr[max->index] = temp;
-    free(max);
+    swap(&arr[end - 1], &arr[max_index]);
     end--;
+  }
+  print_arr(arr, len);
+}
+
+void selection_sort_2(int *arr, int len) {
+  printf("# %s\n", __func__);
+  print_arr(arr, len);
+  for (int last_unsorted_index = len - 1; last_unsorted_index > 0; last_unsorted_index--) {
+    int largest = 0;
+    for (int i = 1; i <= last_unsorted_index; i++) {
+      if (arr[i] > arr[largest]) {
+        largest = i;
+      }
+    }
+    swap(&arr[largest], &arr[last_unsorted_index]);
   }
   print_arr(arr, len);
 }
@@ -74,8 +84,15 @@ int main() {
   int a[] = {20, 35, -15, 7, 55, 1, -22};
   int len = sizeof a / sizeof a[0];
   int *b = copy_arr(a, len);
+  int *c = copy_arr(a, len);
+
   bubble_sort(a, len);
+
   selection_sort(b, len);
   free(b);
+
+  selection_sort_2(c, len);
+  free(c);
+
   return 0;
 }
