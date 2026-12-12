@@ -76,11 +76,29 @@ void selection_sort_2(int *arr, int len) {
   print_arr(arr, len);
 }
 
+void insertion_sort(int *arr, int len) {
+  printf("# %s\n", __func__);
+  print_arr(arr, len);
+  for (int first_unsorted = 1; first_unsorted < len; first_unsorted++) {
+    int element_index = first_unsorted;
+    int last_sorted = first_unsorted - 1;
+    while (arr[element_index] < arr[last_sorted]) {
+      swap(&arr[element_index], &arr[last_sorted]);
+      if (last_sorted != 0) {
+        element_index--;
+        last_sorted--;
+      }
+    }
+  }
+  print_arr(arr, len);
+}
+
 int main() {
   int a[] = {20, 35, -15, 7, 55, 1, -22};
   int len = sizeof a / sizeof a[0];
   int *b = copy_arr(a, len);
   int *c = copy_arr(a, len);
+  int *d = copy_arr(a, len);
 
   bubble_sort(a, len);
 
@@ -89,6 +107,9 @@ int main() {
 
   selection_sort_2(c, len);
   free(c);
+
+  insertion_sort(d, len);
+  free(d);
 
   return 0;
 }
