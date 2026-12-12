@@ -104,9 +104,20 @@ void insertion_sort(int *arr, int len) {
 
 int main() {
   int len = 10;
-  bubble_sort(random_arr(len), len);
-  selection_sort(random_arr(len), len);
-  selection_sort_2(random_arr(len), len);
-  insertion_sort(random_arr(len), len);
+  int *a = random_arr(len);
+  bubble_sort(a, len);
+  free(a);
+
+  int *b = random_arr(len);
+  selection_sort(b, len);
+  free(b);
+
+  int *c = random_arr(len);
+  selection_sort_2(c, len);
+  free(c);
+
+  int *d = random_arr(len);
+  insertion_sort(d, len);
+  free(d);
   return 0;
 }
