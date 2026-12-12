@@ -9,6 +9,15 @@ void print_arr(int *arr, int len) {
   printf("\n");
 }
 
+int* random_arr(int len) {
+  int n = 100;
+  int *r_arr = malloc(sizeof(int) * len);
+  for (int i = 0; i < len; i++) {
+    *(r_arr + i) = rand() % (n + 1);
+  }
+  return r_arr;
+}
+
 int* copy_arr(int *arr, int len) {
   int *c = malloc(sizeof(int) * len);
   for (int i = 0; i < len; i++) {
@@ -27,7 +36,7 @@ void swap(int *a, int *b) {
 }
 
 void bubble_sort(int *arr, int len) {
-  printf("# %s\n", __func__);
+  printf("\n# %s\n", __func__);
   print_arr(arr, len);
   for (int i = 0; i < len; i++) {
     for (int j = 0; j < len - 1; j++) {
@@ -50,7 +59,7 @@ int find_max(int *arr, int len) {
 }
 
 void selection_sort(int *arr, int len) {
-  printf("# %s\n", __func__);
+  printf("\n# %s\n", __func__);
   print_arr(arr, len);
   int end = len;
   while (end > 0) {
@@ -62,7 +71,7 @@ void selection_sort(int *arr, int len) {
 }
 
 void selection_sort_2(int *arr, int len) {
-  printf("# %s\n", __func__);
+  printf("\n# %s\n", __func__);
   print_arr(arr, len);
   for (int last_unsorted_index = len - 1; last_unsorted_index > 0; last_unsorted_index--) {
     int largest = 0;
@@ -77,7 +86,7 @@ void selection_sort_2(int *arr, int len) {
 }
 
 void insertion_sort(int *arr, int len) {
-  printf("# %s\n", __func__);
+  printf("\n# %s\n", __func__);
   print_arr(arr, len);
   for (int first_unsorted = 1; first_unsorted < len; first_unsorted++) {
     int element_index = first_unsorted;
@@ -94,22 +103,10 @@ void insertion_sort(int *arr, int len) {
 }
 
 int main() {
-  int a[] = {20, 35, -15, 7, 55, 1, -22};
-  int len = sizeof a / sizeof a[0];
-  int *b = copy_arr(a, len);
-  int *c = copy_arr(a, len);
-  int *d = copy_arr(a, len);
-
-  bubble_sort(a, len);
-
-  selection_sort(b, len);
-  free(b);
-
-  selection_sort_2(c, len);
-  free(c);
-
-  insertion_sort(d, len);
-  free(d);
-
+  int len = 10;
+  bubble_sort(random_arr(len), len);
+  selection_sort(random_arr(len), len);
+  selection_sort_2(random_arr(len), len);
+  insertion_sort(random_arr(len), len);
   return 0;
 }
