@@ -55,10 +55,6 @@ void selection_sort(int *arr, int len) {
   int end = len;
   while (end > 0) {
     int max_index = find_max(arr, end);
-    if (arr[max_index] == arr[end - 1]) {
-      end--;
-      continue;
-    }
     swap(&arr[end - 1], &arr[max_index]);
     end--;
   }
