@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
 #define MAX_BOOKS 10
 #define TITLE_LENGTH 100
@@ -26,38 +25,31 @@ int find_book(int id) {
   return -1;
 }
 
-void add_book(void) {
+void add_book() {
   if (book_count > MAX_BOOKS) {
     printf("Library is full!\n");
     return;
   }
 
-  Book new_book;
-
-  printf("Enter book ID: ");
-  scanf("%d", &new_book.id);
-
-  if (find_book(new_book.id) != -1) {
+  Book *new_book = malloc(sizeof(Book));
+  
+  printf("Enter the book id, title, author and publication year: ");
+  scanf("%d %s %s %d", &new_book->id, new_book->title, new_book->author, &new_book->year);
+  
+  if (find_book(new_book->id) != -1) {
     printf("Book ID already exists!\n");
     return;
   }
 
-  printf("Enter title: ");
-  scanf(" %s\n", new_book.title);
-
-  printf("Enter author: ");
-  scanf(" %s\n", new_book.author);
-
-  printf("Enter publication year: ");
-  scanf("%d\n", &new_book.year);
-
-  books[book_count] = new_book;
+  books[book_count] = *new_book;
   book_count++;
+
+  free(new_book);
 
   printf("Book added successfully!\n");
 }
 
-void list_books(void) {
+void list_books() {
   if (book_count == 0) {
     printf("No books registered.\n");
     return;
