@@ -21,7 +21,6 @@ int find_book(int id) {
       return i;
     }
   }
-
   return -1;
 }
 
@@ -43,8 +42,14 @@ void add_book() {
 
   Book *new_book = malloc(sizeof(Book));
   
-  printf("Enter the book title, author and publication year: ");
-  scanf(" %s %s %d", new_book->title, new_book->author, &new_book->year);
+  printf("Enter the book title: ");
+  scanf(" %[^\n]", new_book->title);
+
+  printf("Enter the book author: ");
+  scanf(" %[^\n]", new_book->author);
+
+  printf("Enter the publication year: ");
+  scanf(" %d", &new_book->year);
 
   new_book->id = *id;
   books[book_count] = *new_book;
