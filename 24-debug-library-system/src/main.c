@@ -31,20 +31,26 @@ void add_book() {
     return;
   }
 
-  Book *new_book = malloc(sizeof(Book));
-  
-  printf("Enter the book id, title, author and publication year: ");
-  scanf("%d %s %s %d", &new_book->id, new_book->title, new_book->author, &new_book->year);
-  
-  if (find_book(new_book->id) != -1) {
+  int *id = malloc(sizeof(int));
+  printf("Enter the book id: ");
+  scanf("%d", id);
+
+  if (find_book(*id) != -1) {
     printf("Book ID already exists!\n");
+    free(id);
     return;
   }
 
+  Book *new_book = malloc(sizeof(Book));
+  
+  printf("Enter the book title, author and publication year: ");
+  scanf(" %s %s %d", new_book->title, new_book->author, &new_book->year);
+
+  new_book->id = *id;
   books[book_count] = *new_book;
   book_count++;
-
   free(new_book);
+  free(id);
 
   printf("Book added successfully!\n");
 }
