@@ -16,7 +16,7 @@ static Book books[MAX_BOOKS];
 static int book_count = 0;
 
 int find_book(int id) {
-  for (int i = 0; i <= book_count; i++) {
+  for (int i = 0; i < book_count; i++) {
     if (books[i].id == id) {
       return i;
     }
@@ -77,7 +77,7 @@ void list_books() {
   }
 }
 
-void search_book(void) {
+void search_book() {
   int id;
 
   printf("Enter book ID to search: ");
@@ -85,11 +85,10 @@ void search_book(void) {
 
   int index = find_book(id);
 
-  if (index == 0) {
+  if (index == -1) {
     printf("Book not found!\n");
     return;
   }
-
   printf("\nBook found:\n");
   printf("ID: %d\n", books[index].id);
   printf("Title: %s\n", books[index].title);
@@ -144,7 +143,7 @@ void delete_book(void) {
   printf("Book deleted successfully!\n");
 }
 
-int main(void) {
+int main() {
   int option;
 
   do {
