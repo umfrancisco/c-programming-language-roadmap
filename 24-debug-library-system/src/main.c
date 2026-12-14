@@ -94,7 +94,7 @@ void search_book() {
   printf("Year: %d\n", books[index].year);
 }
 
-void update_book(void) {
+void update_book() {
   int id;
 
   printf("Enter book ID to update: ");
@@ -108,13 +108,13 @@ void update_book(void) {
   }
 
   printf("Enter new title: ");
-  scanf(" %s\n", books[index].title);
+  scanf(" %[^\n]", books[index].title);
 
   printf("Enter new author: ");
-  scanf(" %s\n", books[index].author);
+  scanf(" %[^\n]", books[index].author);
 
   printf("Enter new publication year: ");
-  scanf("%d\n", &books[index].year);
+  scanf(" %d", &books[index].year);
 
   printf("Book updated successfully!\n");
 }
