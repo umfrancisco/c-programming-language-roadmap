@@ -30,13 +30,12 @@ void add_book() {
     return;
   }
 
-  int *id = malloc(sizeof(int));
+  int id;
   printf("Enter the book id: ");
-  scanf("%d", id);
+  scanf("%d", &id);
 
-  if (find_book(*id) != -1) {
+  if (find_book(id) != -1) {
     printf("Book ID already exists!\n");
-    free(id);
     return;
   }
 
@@ -51,11 +50,10 @@ void add_book() {
   printf("Enter the publication year: ");
   scanf(" %d", &new_book->year);
 
-  new_book->id = *id;
+  new_book->id = id;
   books[book_count] = *new_book;
   book_count++;
   free(new_book);
-  free(id);
 
   printf("Book added successfully!\n");
 }
