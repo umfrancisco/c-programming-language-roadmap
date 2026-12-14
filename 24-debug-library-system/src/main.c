@@ -119,7 +119,7 @@ void update_book() {
   printf("Book updated successfully!\n");
 }
 
-void delete_book(void) {
+void delete_book() {
   int id;
 
   printf("Enter book ID to delete: ");
@@ -132,7 +132,7 @@ void delete_book(void) {
     return;
   }
 
-  for (int i = index; i < book_count; i++) {
+  for (int i = index; i < book_count - 1; i++) {
     books[i] = books[i + 1];
   }
 
