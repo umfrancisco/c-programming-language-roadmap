@@ -118,6 +118,7 @@ void insertion_sort_2(int *arr, int len) {
 
 void insertion_sort_3(int *arr, int len) {
   printf("\n# %s\n", __func__);
+  print_arr(arr, len);
   for (int i = 1; i < len; i++) {
     int new_element = arr[i];
     int first_unsorted = i;
@@ -127,6 +128,28 @@ void insertion_sort_3(int *arr, int len) {
       current_index--;
     }
     arr[current_index] = new_element;
+  }
+  print_arr(arr, len);
+}
+
+void shell_sort(int *arr, int len) {
+  printf("\n# %s\n", __func__);
+  print_arr(arr, len);
+  int i, j, gap;
+  gap = len / 2;
+  while (gap > 0) {
+    i = gap;
+    j = i - gap;
+    while (i < len) {
+      if (arr[i] < arr[j]) {
+        int temp = arr[j];
+        arr[j] = arr[i];
+        arr[i] = temp;
+      }
+      i++;
+      j++;
+    }
+    gap--;
   }
   print_arr(arr, len);
 }
@@ -156,5 +179,9 @@ int main() {
   int *f = random_arr(len);
   insertion_sort_3(f, len);
   free(f);
+
+  int *g = random_arr(len);
+  shell_sort(g, len);
+  free(g);
   return 0;
 }
