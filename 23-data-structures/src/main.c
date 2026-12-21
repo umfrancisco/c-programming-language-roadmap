@@ -149,7 +149,7 @@ void shell_sort(int *arr, int len) {
       i++;
       j++;
     }
-    gap--;
+    gap /= 2;
   }
   print_arr(arr, len);
 }
