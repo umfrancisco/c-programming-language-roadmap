@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#define DEFAULT 16
+
 void print_arr(int *arr, int len) {
   printf("> ");
   for (int i = 0; i < len; i++) {
@@ -154,34 +156,42 @@ void shell_sort(int *arr, int len) {
   print_arr(arr, len);
 }
 
+void shell_sort_2(int *arr, int len) {
+  // for (int gap = len / 2; gap > 0; gap /= 2) {
+  // } 
+}
+
 int main() {
-  int len = 10;
-  int *a = random_arr(len);
-  bubble_sort(a, len);
+  int *a = random_arr(DEFAULT);
+  bubble_sort(a, DEFAULT);
   free(a);
 
-  int *b = random_arr(len);
-  selection_sort(b, len);
+  int *b = random_arr(DEFAULT);
+  selection_sort(b, DEFAULT);
   free(b);
 
-  int *c = random_arr(len);
-  selection_sort_2(c, len);
+  int *c = random_arr(DEFAULT);
+  selection_sort_2(c, DEFAULT);
   free(c);
 
-  int *d = random_arr(len);
-  insertion_sort(d, len);
+  int *d = random_arr(DEFAULT);
+  insertion_sort(d, DEFAULT);
   free(d);
 
-  int *e = random_arr(len);
-  insertion_sort_2(e, len);
+  int *e = random_arr(DEFAULT);
+  insertion_sort_2(e, DEFAULT);
   free(e);
 
-  int *f = random_arr(len);
-  insertion_sort_3(f, len);
+  int *f = random_arr(DEFAULT);
+  insertion_sort_3(f, DEFAULT);
   free(f);
 
-  int *g = random_arr(len);
-  shell_sort(g, len);
+  int *g = random_arr(DEFAULT);
+  shell_sort(g, DEFAULT);
   free(g);
+
+  int *h = random_arr(DEFAULT);
+  shell_sort_2(h, DEFAULT);
+  free(h);
   return 0;
 }
