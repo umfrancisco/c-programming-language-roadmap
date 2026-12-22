@@ -1,4 +1,4 @@
-#include "../include/service.h"
+#include "service.h"
 
 int main() {
   print_prompt();

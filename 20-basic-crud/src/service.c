@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
-#include "../include/service.h"
-#include "../include/utils.h"
+#include "service.h"
+#include "utils.h"
 
 static user users[8];
 static int count = 0;
