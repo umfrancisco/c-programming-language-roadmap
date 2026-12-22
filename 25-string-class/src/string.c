@@ -27,6 +27,15 @@ String* new_string(char *str) {
   return s;
 }
 
+StringList* new_list() {
+  StringList *list = malloc(sizeof(StringList));
+  for (int i = 0; i < DEFAULT_SIZE; i++) {
+    list->strs[i].value = "NULL";
+    list->strs[i].length = 0;
+  }
+  return list;
+}
+
 void free_str(String *s) {
   free(s->value);
   free(s);
