@@ -173,6 +173,21 @@ void shell_sort_2(int *arr, int len) {
   print_arr(arr, len);
 }
 
+int factorial(int num) {
+  if (num == 0 || num == 1) {
+    return 1;
+  }
+  return factorial(num - 1) * num;
+}
+
+void recursion_example() {
+  printf("\n# %s\n", __func__);
+  for (int i = 0; i < 6; i++) {
+    int factorial_result = factorial(i);
+    printf("%d! = %d\n", i, factorial_result);
+  }
+}
+
 int main() {
   int *a = random_arr(DEFAULT);
   bubble_sort(a, DEFAULT);
@@ -205,5 +220,7 @@ int main() {
   int *h = random_arr(DEFAULT);
   shell_sort_2(h, DEFAULT);
   free(h);
+
+  recursion_example();
   return 0;
 }
