@@ -413,7 +413,7 @@ This stage is also important for developing problem-solving skills.
 
 ### Additional Topics
 
-- [ ] Recursion.
+- [x] Recursion.
 - [ ] Backtracking.
 - [ ] Greedy algorithms.
 - [ ] Dynamic programming.
@@ -632,8 +632,8 @@ gcc -Wall -Wextra -Wpedantic -std=c17 -g main.c -o main
 
 | Resource | Description | Link |
 |---|---|---|
-| beej's guide | Guide to C Programming | [Website](https://beej.us/guide/bgc/) |
-| beej's guide | Guide to Network Programming | [Website](https://beej.us/guide/bgnet/) |
+| beej's guide | Guide to C Programming | [Website](https://beej.us/guide/bgc/html/split/) |
+| beej's guide | Guide to Network Programming | [Website](https://beej.us/guide/bgnet/html/split/) |
 | cppreference | C language and standard library reference | [Website](https://en.cppreference.com/w/c) |
 | gnu c manual | GNU C Language Intro and Reference Manual | [Website](https://www.gnu.org/software/c-intro-and-ref/manual/)
 | w3 schools | Online C Tutorials | [Website](https://www.w3schools.com/c/index.php) |
