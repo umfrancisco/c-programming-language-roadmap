@@ -13,9 +13,10 @@ int main() {
   add_str_to_list(list, s);
   add_str_to_list(list, t);
 
-  printf("# %s, %s\n", list->strs[0].value, list->strs[1].value);
+  print_list(list);
+  free_list(list);
 
-  free_str(s);
-  free_str(t);
+  printf("value=%s, length=%d\n", s->value, s->length);
+  printf("value=%s, length=%d\n", t->value, t->length);
   return 0;
 }

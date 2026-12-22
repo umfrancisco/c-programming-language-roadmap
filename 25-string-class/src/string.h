@@ -19,6 +19,7 @@ typedef struct string_list StringList;
 String* new_string(char *str);
 StringList* new_list();
 void add_str_to_list(StringList *list, String *str);
-void free_str(String *s);
+void print_list(StringList *list);
+void free_list(StringList *list);
 
 #endif

@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include <stdlib.h>
 #include "string.h"
 
@@ -45,7 +46,27 @@ void add_str_to_list(StringList *list, String *str) {
   }
 }
 
-void free_str(String *s) {
-  free(s->value);
-  free(s);
+void print_list(StringList *list) {
+  printf("[");
+  int count = 0;
+  for (int i = 0; i < DEFAULT_SIZE - 1; i++) {
+    if (list->strs[i].length != 0) {
+      count++;
+    }
+  }
+  for (int i = 0; i < count - 1; i++) {
+    printf("'%s', ", list->strs[i].value);
+  }
+  printf("'%s']\n", list->strs[count - 1].value);
+}
+
+void free_list(StringList *list) {
+  int count = 0;
+  while (list->strs[count].length != 0) {
+    count++;
+  }
+  for (int i = 0; i < count; i++) {
+    free(list->strs[i].value);
+  } 
+  free(list);
 }
