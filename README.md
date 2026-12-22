@@ -232,7 +232,7 @@ Topics:
 - [ ] `strcmp()`.
 - [ ] `strcat()`.
 - [x] `fgets()`.
-- [ ] String manipulation.
+- [x] String manipulation.
 
 ## 4.3 Pointers
 
@@ -264,7 +264,7 @@ Topics:
 - [x] Implement your own `strcmp()`.
 - [x] Reverse a string using pointers.
 - [x] Swap two variables using pointers.
-- [ ] Implement a simple string manipulation library.
+- [x] Implement a simple string manipulation library.
 
 **Important:** Spend enough time understanding what happens in memory when declaring variables, creating pointers, dereferencing them, and passing them to functions.
 
@@ -280,9 +280,9 @@ This is one of the most important aspects of C because developers are responsibl
 
 ## 5.1 Memory Organization
 
-- [ ] Stack memory.
-- [ ] Heap memory.
-- [ ] Static and global memory.
+- [x] Stack memory.
+- [x] Heap memory.
+- [x] Static and global memory.
 - [ ] Text/code segment.
 - [ ] Stack vs. heap allocation.
 - [ ] Object lifetime.
@@ -296,7 +296,7 @@ This is one of the most important aspects of C because developers are responsibl
 
 ## 5.3 Memory Management Problems
 
-- [ ] Memory leaks.
+- [x] Memory leaks.
 - [ ] Double free.
 - [ ] Use-after-free.
 - [ ] Buffer overflow.
@@ -307,7 +307,7 @@ This is one of the most important aspects of C because developers are responsibl
 
 ## 5.4 Debugging Tools
 
-- [ ] GDB.
+- [x] GDB.
 - [ ] Valgrind.
 - [ ] AddressSanitizer.
 - [ ] UndefinedBehaviorSanitizer.
@@ -339,16 +339,16 @@ Learn how to create custom data structures and organize related information.
 - [ ] Pointers to structures.
 - [ ] Structure padding and alignment.
 - [ ] Bit fields.
-- [ ] Passing structures to functions.
+- [x] Passing structures to functions.
 - [x] Structure pointers and the `->` operator.
 
 ### Practice Projects
 
-- [ ] Student management system.
+- [x] Student management system.
 - [ ] Inventory management system.
 - [ ] Contact book.
 - [ ] Simple banking system.
-- [ ] Library management system.
+- [x] Library management system.
 
 ---
 
@@ -362,10 +362,10 @@ This stage is also important for developing problem-solving skills.
 
 ## 7.1 Complexity Analysis
 
-- [ ] Big O notation.
-- [ ] Time complexity.
-- [ ] Space complexity.
-- [ ] Best, average, and worst cases.
+- [x] Big O notation.
+- [x] Time complexity.
+- [x] Space complexity.
+- [x] Best, average, and worst cases.
 - [ ] Amortized complexity.
 
 ## 7.2 Data Structures
@@ -397,7 +397,8 @@ This stage is also important for developing problem-solving skills.
 
 - [x] Bubble sort.
 - [x] Selection sort.
-- [ ] Insertion sort.
+- [x] Insertion sort.
+- [x] Shell Sort
 - [ ] Merge sort.
 - [ ] Quick sort.
 - [ ] Heap sort.
