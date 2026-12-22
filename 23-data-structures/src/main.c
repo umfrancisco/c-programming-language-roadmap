@@ -157,8 +157,20 @@ void shell_sort(int *arr, int len) {
 }
 
 void shell_sort_2(int *arr, int len) {
-  // for (int gap = len / 2; gap > 0; gap /= 2) {
-  // } 
+  printf("\n# %s\n", __func__);
+  print_arr(arr, len);
+  for (int gap = len / 2; gap > 0; gap /= 2) {
+    for (int i = gap; i < len; i++) {
+      int new_element = arr[i];
+      int j = i;
+      while (j >= gap && arr[j - gap] > new_element) {
+        arr[j] = arr[j - gap];
+        j -= gap;
+      }
+      arr[j] = new_element;
+    }
+  }
+  print_arr(arr, len);
 }
 
 int main() {
