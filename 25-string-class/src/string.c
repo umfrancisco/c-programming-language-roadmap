@@ -36,6 +36,15 @@ StringList* new_list() {
   return list;
 }
 
+void add_str_to_list(StringList *list, String *str) {
+  for (int i = 0; i < DEFAULT_SIZE; i++) {
+    if (list->strs[i].length == 0) {
+      list->strs[i] = *str;
+      return;
+    }
+  }
+}
+
 void free_str(String *s) {
   free(s->value);
   free(s);
