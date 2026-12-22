@@ -21,8 +21,19 @@ int get_length(char *str) {
   return i;
 }
 
+int err(void *ptr) {
+  if (ptr == NULL) {
+    printf("Memory allocation failed\n");
+    return 1;
+  }
+  return 0;
+}
+
 String* new_string(char *str) {
   String *s = malloc(sizeof(String));
+  if (err(s) == 1) {
+    return NULL;
+  }
   s->value = copy_str(str);
   s->length = get_length(str);
   return s;
@@ -30,6 +41,9 @@ String* new_string(char *str) {
 
 StringList* new_list() {
   StringList *list = malloc(sizeof(StringList));
+  if (err(list) == 1) {
+    return NULL;
+  }
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     list->strs[i].value = "NULL";
     list->strs[i].length = 0;
