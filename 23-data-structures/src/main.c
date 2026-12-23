@@ -1,12 +1,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-struct default_array_sorting {
-  int arr[7];
+#define ARRAY_SIZE 7
+
+struct default_array_for_sorting {
+  int *arr;
   int length;
 };
 
-typedef struct default_array_sorting int_array;
+typedef struct default_array_for_sorting int_array;
 
 void print_arr(int *arr, int len) {
   printf("> ");
@@ -16,25 +18,20 @@ void print_arr(int *arr, int len) {
   printf("\n");
 }
 
-int_array* get_arr() {
-  int_array *da = malloc(sizeof(int_array));
-  da->arr[0] = 20;
-  da->arr[1] = 35;
-  da->arr[2] = -15;
-  da->arr[3] = 7;
-  da->arr[4] = 55;
-  da->arr[5] = 1;
-  da->arr[6] = -22;
-  da->length = 7;
-  return da;
-}
-
 int* copy_arr(int *arr, int len) {
   int *c = malloc(sizeof(int) * len);
   for (int i = 0; i < len; i++) {
     c[i] = arr[i];
   }
   return c;
+}
+
+int_array* get_arr() {
+  int_array *da = malloc(sizeof(int_array));
+  int arr[] = {20, 35, -15, 7, 55, 1, -22};
+  da->arr = copy_arr(arr, ARRAY_SIZE);
+  da->length = ARRAY_SIZE;
+  return da;
 }
 
 void swap(int *a, int *b) {
@@ -216,38 +213,47 @@ void recursion_example() {
 int main() {
   int_array *a = get_arr();
   bubble_sort(a->arr, a->length);
+  free(a->arr);
   free(a);
 
   int_array *b = get_arr();
   selection_sort(b->arr, b->length);
+  free(b->arr);
   free(b);
 
   int_array *c = get_arr();
   selection_sort_2(c->arr, c->length);
+  free(c->arr);
   free(c);
 
   int_array *d = get_arr();
   insertion_sort(d->arr, d->length);
+  free(d->arr);
   free(d);
 
   int_array *e = get_arr();
   insertion_sort_2(e->arr, e->length);
+  free(e->arr);
   free(e);
 
   int_array *f = get_arr();
   insertion_sort_3(f->arr, f->length);
+  free(f->arr);
   free(f);
 
   int_array *g = get_arr();
   shell_sort(g->arr, g->length);
+  free(g->arr);
   free(g);
 
   int_array *h = get_arr();
   shell_sort_2(h->arr, h->length);
+  free(h->arr);
   free(h);
 
   int_array *i = get_arr();
   shell_sort_3(i->arr, i->length);
+  free(i->arr);
   free(i);
   
   return 0;
