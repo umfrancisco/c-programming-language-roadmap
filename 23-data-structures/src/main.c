@@ -15,16 +15,6 @@ void bubble_sort(int *arr, int len) {
   print_arr(arr, len);
 }
 
-int find_max(int *arr, int len) {
-  int max_index = 0;
-  for (int i = 0; i < len; i++) {
-    if (arr[i] > arr[max_index]) {
-      max_index = i;
-    }
-  }
-  return max_index;
-}
-
 void selection_sort(int *arr, int len) {
   printf("\n# %s\n", __func__);
   print_arr(arr, len);

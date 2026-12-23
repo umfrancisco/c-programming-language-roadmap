@@ -34,3 +34,13 @@ void swap(int *a, int *b) {
   *a = *b;
   *b = temp;
 }
+
+int find_max(int *arr, int len) {
+  int max_index = 0;
+  for (int i = 0; i < len; i++) {
+    if (arr[i] > arr[max_index]) {
+      max_index = i;
+    }
+  }
+  return max_index;
+}

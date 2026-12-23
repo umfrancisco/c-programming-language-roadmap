@@ -14,5 +14,6 @@ void print_arr(int *arr, int len);
 int* copy_arr(int *arr, int len);
 int_array* get_arr();
 void swap(int *a, int *b);
+int find_max(int *arr, int len);
 
 #endif
