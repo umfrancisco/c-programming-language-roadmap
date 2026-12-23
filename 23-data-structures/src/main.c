@@ -1,7 +1,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#define DEFAULT 16
+struct default_arr {
+  int arr[8];
+  int length;
+};
+
+typedef struct default_arr default_arr;
 
 void print_arr(int *arr, int len) {
   printf("> ");
@@ -11,13 +16,18 @@ void print_arr(int *arr, int len) {
   printf("\n");
 }
 
-int* random_arr(int len) {
-  int n = 100;
-  int *r_arr = malloc(sizeof(int) * len);
-  for (int i = 0; i < len; i++) {
-    *(r_arr + i) = rand() % (n + 1);
-  }
-  return r_arr;
+default_arr* get_arr() {
+  default_arr *da = malloc(sizeof(default_arr));
+  da->arr[0] = 20;
+  da->arr[1] = 35;
+  da->arr[2] = -15;
+  da->arr[3] = 7;
+  da->arr[4] = 55;
+  da->arr[5] = 1;
+  da->arr[6] = -22;
+  da->arr[7] = 9;
+  da->length = 8;
+  return da;
 }
 
 int* copy_arr(int *arr, int len) {
@@ -173,6 +183,22 @@ void shell_sort_2(int *arr, int len) {
   print_arr(arr, len);
 }
 
+void shell_sort_3(int *arr, int len) {
+  printf("\n# %s\n", __func__);
+  print_arr(arr, len);
+  for (int interval = len / 2; interval > 0; interval /= 2) {
+    for (int i = interval; i < len; i++) {
+      int temp = arr[i];
+      int j;
+      for (j = i; j >= interval && arr[j - interval] > temp; j -= interval) {
+        arr[j] = arr[j - interval];
+      }
+      arr[j] = temp;
+    }
+  }
+  print_arr(arr, len);
+}
+
 int factorial(int num) {
   if (num == 0 || num == 1) {
     return 1;
@@ -189,38 +215,41 @@ void recursion_example() {
 }
 
 int main() {
-  int *a = random_arr(DEFAULT);
-  bubble_sort(a, DEFAULT);
+  default_arr *a = get_arr();
+  bubble_sort(a->arr, a->length);
   free(a);
 
-  int *b = random_arr(DEFAULT);
-  selection_sort(b, DEFAULT);
+  default_arr *b = get_arr();
+  selection_sort(b->arr, b->length);
   free(b);
 
-  int *c = random_arr(DEFAULT);
-  selection_sort_2(c, DEFAULT);
+  default_arr *c = get_arr();
+  selection_sort_2(c->arr, c->length);
   free(c);
 
-  int *d = random_arr(DEFAULT);
-  insertion_sort(d, DEFAULT);
+  default_arr *d = get_arr();
+  insertion_sort(d->arr, d->length);
   free(d);
 
-  int *e = random_arr(DEFAULT);
-  insertion_sort_2(e, DEFAULT);
+  default_arr *e = get_arr();
+  insertion_sort_2(e->arr, e->length);
   free(e);
 
-  int *f = random_arr(DEFAULT);
-  insertion_sort_3(f, DEFAULT);
+  default_arr *f = get_arr();
+  insertion_sort_3(f->arr, f->length);
   free(f);
 
-  int *g = random_arr(DEFAULT);
-  shell_sort(g, DEFAULT);
+  default_arr *g = get_arr();
+  shell_sort(g->arr, g->length);
   free(g);
 
-  int *h = random_arr(DEFAULT);
-  shell_sort_2(h, DEFAULT);
+  default_arr *h = get_arr();
+  shell_sort_2(h->arr, h->length);
   free(h);
 
-  recursion_example();
+  default_arr *i = get_arr();
+  shell_sort_3(i->arr, i->length);
+  free(i);
+  
   return 0;
 }
