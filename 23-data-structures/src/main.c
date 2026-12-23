@@ -131,12 +131,13 @@ void shell_sort_2(int *arr, int len) {
 void shell_sort_3(int *arr, int len) {
   printf("\n# %s\n", __func__);
   print_arr(arr, len);
-  for (int interval = len / 2; interval > 0; interval /= 2) {
-    for (int i = interval; i < len; i++) {
+  for (int gap = len / 2; gap > 0; gap /= 2) {
+    for (int i = gap; i < len; i++) {
       int temp = arr[i];
-      int j;
-      for (j = i; j >= interval && arr[j - interval] > temp; j -= interval) {
-        arr[j] = arr[j - interval];
+      int j = i;
+      while (j >= gap && arr[j - gap] > temp) {
+        arr[j] = arr[j - gap];
+        j -= gap;
       }
       arr[j] = temp;
     }
